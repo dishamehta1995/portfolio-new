@@ -102,7 +102,6 @@ export function AvatarExperience() {
         .to(playback, { step: 1, duration: 0.45, ease: "none" })
         .call(() => setManualState("waveStart"))
         .to(playback, { step: 2, duration: 0.28, ease: "none" })
-        .call(() => setManualState("waveMid"))
         .to(playback, { step: 3, duration: 1.15, ease: "none" })
         .call(() => setManualState("waveEnd"))
         .to(playback, { step: 4, duration: 0.3, ease: "none" })
