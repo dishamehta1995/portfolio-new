@@ -43,11 +43,9 @@ export function AvatarExperience() {
       if (cancelled) return;
 
       const playback = { step: 0 };
-      timeline = gsap.timeline({
-        onComplete: finishIntroduction,
-      });
-
+      timeline = gsap.timeline({ onComplete: finishIntroduction });
       timelineRef.current = timeline;
+
       timeline
         .call(() => setManualState("idle"))
         .to(playback, { step: 1, duration: 0.45, ease: "none" })
@@ -82,13 +80,6 @@ export function AvatarExperience() {
     setIntroReplay((count) => count + 1);
   };
 
-  const cycleGaze = () => {
-    const currentIndex = GAZE_ASSETS.indexOf(activeState as (typeof GAZE_ASSETS)[number]);
-    const next = GAZE_ASSETS[(currentIndex + 1 + GAZE_ASSETS.length) % GAZE_ASSETS.length];
-    setManualState(next);
-    setDebug("on");
-  };
-
   return (
     <div className="avatar-demo">
       <div className="avatar-topline">
@@ -109,6 +100,7 @@ export function AvatarExperience() {
             alt={`Disha avatar: ${ASSET_LABELS[activeState]}`}
             fill
             priority
+            unoptimized
             sizes="(max-width: 760px) 92vw, 460px"
             className="avatar-image"
           />
