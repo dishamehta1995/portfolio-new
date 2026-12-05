@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { getGazeState, isGazeStateChanged, type GazeState } from "./gaze-mapper";
 
 const REGION_ID = "hero-interaction-region";
+const AVATAR_ANCHOR_SELECTOR = ".avatar-image-wrap";
 
 export function useCursorGaze(enabled: boolean) {
   const [gaze, setGaze] = useState<GazeState>("neutral");
@@ -32,22 +33,17 @@ export function useCursorGaze(enabled: boolean) {
       const pointer = pointerRef.current;
       if (!pointer) return;
 
-      const rect = region.getBoundingClientRect();
-      if (!rect.width || !rect.height) {
+      // Listen across the full hero, but calculate gaze from the avatar image center.
+      // The hero may be wider than the avatar and the avatar may sit off-center.
+      const anchor = region.querySelector<HTMLElement>(AVATAR_ANCHOR_SELECTOR);
+      const rect = anchor?.getBoundingClientRect();
+      if (!rect || !rect.width || !rect.height) {
         commitGaze("neutral");
         return;
       }
 
-      if (
-        pointer.clientX < rect.left || pointer.clientX > rect.right ||
-        pointer.clientY < rect.top || pointer.clientY > rect.bottom
-      ) {
-        commitGaze("neutral");
-        return;
-      }
-
-      const x = ((pointer.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = ((pointer.clientY - rect.top) / rect.height) * 2 - 1;
+      const x = (pointer.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+      const y = (pointer.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
       commitGaze(getGazeState(x, y));
     };
 
