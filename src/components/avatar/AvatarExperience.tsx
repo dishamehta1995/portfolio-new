@@ -26,14 +26,14 @@ export function AvatarExperience() {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  // Preload gaze poses after the greeting so pointer changes never wait on image requests.
+  // Preload gaze images while the greeting runs, before pointer tracking is enabled.
   useEffect(() => {
-    if (mode !== "interactive") return;
     GAZE_ASSETS.forEach((state) => {
       const image = new window.Image();
+      image.decoding = "async";
       image.src = AVATAR_ASSETS[state];
     });
-  }, [mode]);
+  }, []);
 
   const finishIntroduction = useCallback(() => setMode("interactive"), []);
 
@@ -96,7 +96,7 @@ export function AvatarExperience() {
     const timeout = window.setTimeout(() => {
       setOutgoingState(null);
       setCrossfading(false);
-    }, 230);
+    }, 320);
 
     return () => {
       window.cancelAnimationFrame(frame);
@@ -121,13 +121,13 @@ export function AvatarExperience() {
       </div>
 
       <div id="avatar-interaction-surface" className="avatar-interaction-surface"
-        aria-label="Interactive avatar. Move your pointer to change where the character looks.">
-        <div className={`avatar-image-wrap${outgoingState ? " has-outgoing" : ""}${crossfading ? " is-crossfading" : ""}`} data-state={activeState}>
+        aria-label="Interactive avatar. Move your pointer anywhere in the hero to change where the character looks.">
+        <div className={"avatar-image-wrap" + (outgoingState ? " has-outgoing" : "") + (crossfading ? " is-crossfading" : "")} data-state={activeState}>
           {outgoingState && (
             <Image src={AVATAR_ASSETS[outgoingState]} alt="" aria-hidden="true" fill unoptimized
               sizes="(max-width: 760px) 92vw, 460px" className="avatar-image avatar-image-outgoing" />
           )}
-          <Image src={AVATAR_ASSETS[displayedState]} alt={`Disha avatar: ${ASSET_LABELS[displayedState]}`}
+          <Image src={AVATAR_ASSETS[displayedState]} alt={"Disha avatar: " + ASSET_LABELS[displayedState]}
             fill priority unoptimized sizes="(max-width: 760px) 92vw, 460px"
             className="avatar-image avatar-image-current" />
         </div>
