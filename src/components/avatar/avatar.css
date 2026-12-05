@@ -70,18 +70,12 @@
 
 .avatar-image {
   object-fit: contain;
-  will-change: opacity, filter;
   pointer-events: none;
+  will-change: opacity, filter;
 }
 
 .avatar-image-current {
   z-index: 2;
-  opacity: 1;
-  filter: blur(0);
-  transition: opacity 220ms ease, filter 220ms ease;
-}
-
-.avatar-image-current.is-visible {
   opacity: 1;
   filter: blur(0);
 }
@@ -90,17 +84,22 @@
   z-index: 1;
   opacity: 1;
   filter: blur(0);
-  transition: opacity 220ms ease, filter 220ms ease;
 }
 
-.avatar-image-wrap:has(.avatar-image-outgoing) .avatar-image-outgoing {
+.avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-current {
   opacity: 0;
-  filter: blur(2px);
 }
 
-.avatar-image-wrap:has(.avatar-image-outgoing) .avatar-image-current {
+.avatar-image-wrap.is-crossfading .avatar-image-current {
   opacity: 1;
+  transition: opacity 190ms ease-out, filter 190ms ease-out;
   filter: blur(0);
+}
+
+.avatar-image-wrap.is-crossfading .avatar-image-outgoing {
+  opacity: 0;
+  transition: opacity 190ms ease-out, filter 190ms ease-out;
+  filter: blur(2px);
 }
 
 .avatar-hint {
@@ -118,14 +117,8 @@
   pointer-events: none;
 }
 
-.avatar-controls {
-  padding: 13px 4px 0;
-}
-
-.state-label {
-  color: #766965;
-  font-size: 12px;
-}
+.avatar-controls { padding: 13px 4px 0; }
+.state-label { color: #766965; font-size: 12px; }
 
 .replay-button {
   border: 1px solid #e7d7d3;
@@ -158,12 +151,7 @@
 }
 
 .debug-heading button { font-size: 20px; }
-
-.debug-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
-}
+.debug-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 
 .debug-state {
   min-height: 37px;
@@ -185,12 +173,7 @@
   color: #864f6d;
 }
 
-.debug-panel p {
-  margin: 11px 0 0;
-  color: #958781;
-  font-size: 10px;
-  line-height: 1.5;
-}
+.debug-panel p { margin: 11px 0 0; color: #958781; font-size: 10px; line-height: 1.5; }
 
 .sr-only {
   position: absolute;
@@ -206,9 +189,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .avatar-image-current,
-  .avatar-image-outgoing {
-    transition: none;
-  }
+  .avatar-image-outgoing { transition: none !important; }
 }
 
 @media (max-width: 520px) {
