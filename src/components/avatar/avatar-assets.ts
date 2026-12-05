@@ -2,6 +2,7 @@ export const AVATAR_ASSETS = {
   idle: "/avatars/disha/01-idle.png",
   neutral: "/avatars/disha/01-idle.png",
   lookLeft: "/avatars/disha/02-look-left.png",
+  lookUpLeft: "/avatars/disha/16-look-up-left.png",
   lookUp: "/avatars/disha/03-look-up.png",
   lookUpRight: "/avatars/disha/04-look-up-right-a.png",
   lookUpRightB: "/avatars/disha/06-look-up-right-b.png",
@@ -21,6 +22,7 @@ export type AvatarState = keyof typeof AVATAR_ASSETS;
 
 export const GAZE_ASSETS = [
   "lookLeft",
+  "lookUpLeft",
   "lookUp",
   "lookUpRight",
   "lookUpRightB",
@@ -36,6 +38,7 @@ export const ASSET_LABELS: Record<AvatarState, string> = {
   idle: "Idle / Neutral",
   neutral: "Back to Neutral",
   lookLeft: "Look Left",
+  lookUpLeft: "Look Up Left",
   lookUp: "Look Up",
   lookUpRight: "Look Up Right — A",
   lookUpRightB: "Look Up Right — B",
