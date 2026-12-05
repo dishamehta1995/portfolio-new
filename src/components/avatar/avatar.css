@@ -70,8 +70,21 @@
 
 .avatar-image {
   object-fit: contain;
-  transition: opacity 150ms ease-out;
-  will-change: opacity;
+  animation: avatar-state-enter 280ms cubic-bezier(.22, .75, .25, 1) both;
+  will-change: opacity, filter, transform;
+}
+
+@keyframes avatar-state-enter {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: scale(1.012);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
 }
 
 .avatar-hint {
@@ -175,7 +188,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .avatar-image { transition: none; }
+  .avatar-image {
+    animation: none;
+  }
 }
 
 @media (max-width: 520px) {
