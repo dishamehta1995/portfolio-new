@@ -63,32 +63,49 @@
   aspect-ratio: 458 / 519;
   overflow: hidden;
   border-radius: 25px;
-  background: #f9e9e9;
-  box-shadow: 0 22px 70px #6d4b431c, 0 2px 8px #6d4b430d;
+  background: transparent;
+  box-shadow: none;
   isolation: isolate;
 }
 
 .avatar-image {
   object-fit: contain;
-  animation: avatar-state-enter 280ms cubic-bezier(.22, .75, .25, 1) both;
-  will-change: opacity, filter, transform;
+  will-change: opacity, filter;
+  pointer-events: none;
 }
 
-@keyframes avatar-state-enter {
-  from {
-    opacity: 0;
-    filter: blur(7px);
-    transform: scale(1.012);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: scale(1);
-  }
+.avatar-image-current {
+  z-index: 2;
+  opacity: 1;
+  filter: blur(0);
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+
+.avatar-image-current.is-visible {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.avatar-image-outgoing {
+  z-index: 1;
+  opacity: 1;
+  filter: blur(0);
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+
+.avatar-image-wrap:has(.avatar-image-outgoing) .avatar-image-outgoing {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+.avatar-image-wrap:has(.avatar-image-outgoing) .avatar-image-current {
+  opacity: 1;
+  filter: blur(0);
 }
 
 .avatar-hint {
   position: absolute;
+  z-index: 3;
   right: 14px;
   bottom: 14px;
   padding: 9px 13px;
@@ -188,8 +205,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .avatar-image {
-    animation: none;
+  .avatar-image-current,
+  .avatar-image-outgoing {
+    transition: none;
   }
 }
 
