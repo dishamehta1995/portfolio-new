@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GSAPTimeline } from "gsap";
-import { ASSET_LABELS, AVATAR_ASSETS, GAZE_ASSETS, type AvatarState } from "./avatar-assets";
+import { ASSET_LABELS, AVATAR_ASSETS, type AvatarState } from "./avatar-assets";
 import { useCursorGaze } from "./use-cursor-gaze";
 import "./avatar.css";
 
@@ -96,6 +96,7 @@ export function AvatarExperience() {
       >
         <div className="avatar-image-wrap" data-state={activeState}>
           <Image
+            key={activeState}
             src={AVATAR_ASSETS[activeState]}
             alt={`Disha avatar: ${ASSET_LABELS[activeState]}`}
             fill
