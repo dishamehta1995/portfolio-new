@@ -9,7 +9,7 @@ export default function Home() {
         <a className="nav-link" href="mailto:hello@mehtadisha.in">Say hello ↗</a>
       </nav>
 
-      <section className="hero">
+      <section className="hero" id="hero-interaction-region">
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot" /> AVAILABLE FOR INTERESTING IDEAS</p>
           <h1>Building things<br />for the <em>web.</em></h1>
@@ -22,7 +22,6 @@ export default function Home() {
             <span className="scroll-note">SCROLL TO EXPLORE ↓</span>
           </div>
         </div>
-
         <div className="avatar-column">
           <AvatarExperience />
           <p className="avatar-caption">A little hello from my corner of the web.</p>
