@@ -3,6 +3,7 @@ import type { AvatarState } from "./avatar-assets";
 export type GazeState = Extract<
   AvatarState,
   | "lookLeft"
+  | "lookUpLeft"
   | "lookUp"
   | "lookUpRight"
   | "lookRight"
@@ -31,7 +32,7 @@ export function getGazeState(
   if (angle >= 67.5 && angle < 112.5) return "lookDown";
   if (angle >= 112.5 && angle < 157.5) return "lookDownLeft";
   if (angle >= 157.5 || angle < -157.5) return "lookLeft";
-  if (angle >= -157.5 && angle < -112.5) return "lookLeft";
+  if (angle >= -157.5 && angle < -112.5) return "lookUpLeft";
   if (angle >= -112.5 && angle < -67.5) return "lookUp";
   return "lookUpRight";
 }
