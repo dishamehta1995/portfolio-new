@@ -18,7 +18,7 @@ export function AvatarExperience() {
   const [introReplay, setIntroReplay] = useState(0);
   const [displayedState, setDisplayedState] = useState<AvatarState>("idle");
   const [outgoingState, setOutgoingState] = useState<AvatarState | null>(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [crossfading, setCrossfading] = useState(false);
   const timelineRef = useRef<GSAPTimeline | null>(null);
   const gaze = useCursorGaze(mode === "interactive" && !reducedMotion);
 
@@ -26,8 +26,7 @@ export function AvatarExperience() {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  // Preload the small gaze set once the scripted greeting has finished.
-  // This prevents a network wait from appearing as a blank frame on first gaze changes.
+  // Preload gaze poses after the greeting so pointer changes never wait on image requests.
   useEffect(() => {
     if (mode !== "interactive") return;
     GAZE_ASSETS.forEach((state) => {
@@ -36,9 +35,7 @@ export function AvatarExperience() {
     });
   }, [mode]);
 
-  const finishIntroduction = useCallback(() => {
-    setMode("interactive");
-  }, []);
+  const finishIntroduction = useCallback(() => setMode("interactive"), []);
 
   useEffect(() => {
     if (mode !== "intro") return;
@@ -51,14 +48,12 @@ export function AvatarExperience() {
         finishIntroduction();
         return;
       }
-
       const { gsap } = await import("gsap");
       if (cancelled) return;
 
       const playback = { step: 0 };
       timeline = gsap.timeline({ onComplete: finishIntroduction });
       timelineRef.current = timeline;
-
       timeline
         .call(() => setManualState("idle"))
         .to(playback, { step: 1, duration: 0.45, ease: "none" })
@@ -72,7 +67,6 @@ export function AvatarExperience() {
     };
 
     void run();
-
     return () => {
       cancelled = true;
       timeline?.kill();
@@ -86,21 +80,28 @@ export function AvatarExperience() {
     return gaze;
   }, [debug, manualState, mode, gaze]);
 
-  // Keep the previous image mounted underneath the next image during a crossfade.
   useEffect(() => {
     if (activeState === displayedState) return;
 
-    const previous = displayedState;
-    setOutgoingState(previous);
+    setOutgoingState(displayedState);
     setDisplayedState(activeState);
-    setIsTransitioning(true);
+    setCrossfading(false);
 
+    if (reducedMotion) {
+      setOutgoingState(null);
+      return;
+    }
+
+    const frame = window.requestAnimationFrame(() => setCrossfading(true));
     const timeout = window.setTimeout(() => {
       setOutgoingState(null);
-      setIsTransitioning(false);
-    }, reducedMotion ? 0 : 220);
+      setCrossfading(false);
+    }, 230);
 
-    return () => window.clearTimeout(timeout);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+    };
   }, [activeState, displayedState, reducedMotion]);
 
   const replay = () => {
@@ -119,32 +120,16 @@ export function AvatarExperience() {
         </button>
       </div>
 
-      <div
-        id="avatar-interaction-surface"
-        className="avatar-interaction-surface"
-        aria-label="Interactive avatar. Move your pointer to change where the character looks."
-      >
-        <div className="avatar-image-wrap" data-state={activeState}>
+      <div id="avatar-interaction-surface" className="avatar-interaction-surface"
+        aria-label="Interactive avatar. Move your pointer to change where the character looks.">
+        <div className={`avatar-image-wrap${outgoingState ? " has-outgoing" : ""}${crossfading ? " is-crossfading" : ""}`} data-state={activeState}>
           {outgoingState && (
-            <Image
-              src={AVATAR_ASSETS[outgoingState]}
-              alt=""
-              aria-hidden="true"
-              fill
-              unoptimized
-              sizes="(max-width: 760px) 92vw, 460px"
-              className="avatar-image avatar-image-outgoing"
-            />
+            <Image src={AVATAR_ASSETS[outgoingState]} alt="" aria-hidden="true" fill unoptimized
+              sizes="(max-width: 760px) 92vw, 460px" className="avatar-image avatar-image-outgoing" />
           )}
-          <Image
-            src={AVATAR_ASSETS[displayedState]}
-            alt={`Disha avatar: ${ASSET_LABELS[displayedState]}`}
-            fill
-            priority
-            unoptimized
-            sizes="(max-width: 760px) 92vw, 460px"
-            className={`avatar-image avatar-image-current${isTransitioning ? " is-visible" : ""}`}
-          />
+          <Image src={AVATAR_ASSETS[displayedState]} alt={`Disha avatar: ${ASSET_LABELS[displayedState]}`}
+            fill priority unoptimized sizes="(max-width: 760px) 92vw, 460px"
+            className="avatar-image avatar-image-current" />
         </div>
         <div className="avatar-hint" aria-live="polite">
           {mode === "intro" ? "A little hello…" : "Move your cursor around me"}
@@ -164,15 +149,12 @@ export function AvatarExperience() {
           </div>
           <div className="debug-grid">
             {(Object.keys(AVATAR_ASSETS) as AvatarState[]).map((state) => (
-              <button
-                key={state}
-                className={activeState === state ? "debug-state active" : "debug-state"}
+              <button key={state} className={activeState === state ? "debug-state active" : "debug-state"}
                 onClick={() => {
                   timelineRef.current?.pause();
                   setManualState(state);
                   setDebug("on");
-                }}
-              >
+                }}>
                 {ASSET_LABELS[state]}
               </button>
             ))}
@@ -180,7 +162,6 @@ export function AvatarExperience() {
           <p>Choose a supplied pose to preview it. Hide controls to return to cursor gaze.</p>
         </div>
       )}
-
       <span className="sr-only" aria-live="polite">Current avatar state: {ASSET_LABELS[activeState]}</span>
     </div>
   );
