@@ -14,54 +14,36 @@ export default function Home() {
           <p className="eyebrow"><span className="status-dot" /> SOFTWARE ENGINEER · BENGALURU</p>
           <h1>Building things<br />for the <em>web.</em></h1>
           <p className="hero-description">
-            Hello, I’m Disha — a frontend engineer who loves thoughtful
+            Hello, I’m Disha — a frontend engineer drawn to thoughtful
             interfaces, platform engineering and bringing ideas to life.
           </p>
-          <div className="hero-actions">
-            <a className="primary-link" href="mailto:hello@mehtadisha.in">Let’s connect <span>↗</span></a>
-            <span className="scroll-note">SCROLL TO EXPLORE ↓</span>
-          </div>
+          <a className="primary-link" href="mailto:hello@mehtadisha.in">
+            Let’s connect <span>↗</span>
+          </a>
         </div>
 
         <div className="avatar-column">
           <AvatarExperience />
-          <p className="avatar-caption">A little hello from my corner of the web.</p>
         </div>
 
         <aside className="hero-about" aria-label="A little about Disha">
-          <p className="about-kicker">THE PERSON BEHIND THE PIXELS</p>
-          <h2>A little<br /><em>about me.</em></h2>
+          <p className="about-kicker">A LITTLE ABOUT ME</p>
+          <h2>Curious by<br /><em>nature.</em></h2>
           <p className="about-description">
             I turn complex problems into thoughtful, reliable experiences.
-            I enjoy working across the frontend stack — from the details of
-            an interface to the systems and tooling that keep it running.
+            I care about the details people see — and the systems that make
+            those experiences work.
           </p>
-
-          <div className="about-divider" />
-
           <div className="about-focus">
-            <span className="about-label">CURRENTLY INTO</span>
-            <ul>
-              <li>Frontend architecture</li>
-              <li>Developer experience</li>
-              <li>AI engineering</li>
-            </ul>
+            <span className="about-label">EXPLORING</span>
+            <p>Frontend architecture <i>·</i> Developer experience <i>·</i> AI engineering</p>
           </div>
-
           <div className="about-bottom">
             <a href="https://github.com/dishamehta1995" target="_blank" rel="noreferrer">GITHUB ↗</a>
             <a href="mailto:hello@mehtadisha.in">EMAIL ↗</a>
           </div>
         </aside>
-
-        <div className="hero-index">01 / INTRODUCTION</div>
       </section>
-
-      <footer className="footer">
-        <span>DESIGNED WITH CURIOSITY</span>
-        <span>BUILT WITH NEXT.JS + GSAP</span>
-        <span>© 2026 DISHA MEHTA</span>
-      </footer>
     </main>
   );
 }
