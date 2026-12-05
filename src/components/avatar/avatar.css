@@ -1,5 +1,5 @@
 .avatar-demo {
-  width: min(100%, 470px);
+  width: min(100%, 450px);
   margin-inline: auto;
   position: relative;
   z-index: 1;
@@ -21,8 +21,7 @@
   pointer-events: none;
   transition: opacity 180ms ease;
 }
-.avatar-demo:hover .avatar-topline,
-.avatar-demo:focus-within .avatar-topline { opacity: 1; pointer-events: auto; }
+.avatar-demo:hover .avatar-topline, .avatar-demo:focus-within .avatar-topline { opacity: 1; pointer-events: auto; }
 .avatar-live {
   display: inline-flex;
   align-items: center;
@@ -32,27 +31,17 @@
   font-weight: 700;
   letter-spacing: .13em;
 }
-.avatar-live i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #6d9b78;
-}
+.avatar-live i { width: 6px; height: 6px; border-radius: 50%; background: #6d9b78; }
 .quiet-button, .replay-button, .debug-heading button {
   border: 0;
-  background: #fffaf0d9;
+  background: #fffaf0e8;
   cursor: pointer;
   color: #71645f;
   font: inherit;
 }
 .quiet-button { padding: 7px 10px; border-radius: 999px; font-size: 11px; }
 .quiet-button:hover, .replay-button:hover { color: #9b5674; }
-.avatar-interaction-surface {
-  position: relative;
-  cursor: crosshair;
-  outline: none;
-  touch-action: pan-y;
-}
+.avatar-interaction-surface { position: relative; cursor: crosshair; outline: none; touch-action: pan-y; }
 .avatar-image-wrap {
   width: 100%;
   aspect-ratio: 458 / 519;
@@ -77,16 +66,8 @@
 .avatar-image-outgoing { z-index: 1; opacity: 0; filter: blur(0); }
 .avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-current { opacity: 0; filter: blur(1.5px); }
 .avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-outgoing { opacity: 1; }
-.avatar-image-wrap.is-crossfading .avatar-image-current {
-  opacity: 1;
-  filter: blur(0);
-  transition: opacity 150ms ease, filter 120ms ease;
-}
-.avatar-image-wrap.is-crossfading .avatar-image-outgoing {
-  opacity: 0;
-  filter: blur(1.5px);
-  transition: opacity 150ms ease, filter 120ms ease;
-}
+.avatar-image-wrap.is-crossfading .avatar-image-current { opacity: 1; filter: blur(0); transition: opacity 150ms ease, filter 120ms ease; }
+.avatar-image-wrap.is-crossfading .avatar-image-outgoing { opacity: 0; filter: blur(1.5px); transition: opacity 150ms ease, filter 120ms ease; }
 .avatar-hint {
   position: absolute;
   z-index: 3;
@@ -98,10 +79,8 @@
   color: #6c5c59;
   font-size: 10px;
   opacity: 0;
-  transition: opacity 180ms ease;
   pointer-events: none;
 }
-.avatar-demo:hover .avatar-hint { opacity: 1; }
 .avatar-controls {
   position: absolute;
   right: 8px;
@@ -110,15 +89,9 @@
   pointer-events: none;
   transition: opacity 180ms ease;
 }
-.avatar-demo:hover .avatar-controls,
-.avatar-demo:focus-within .avatar-controls { opacity: 1; pointer-events: auto; }
+.avatar-demo:hover .avatar-controls, .avatar-demo:focus-within .avatar-controls { opacity: 1; pointer-events: auto; }
 .state-label { color: #766965; font-size: 11px; }
-.replay-button {
-  border: 1px solid #e7d7d3;
-  border-radius: 999px;
-  padding: 7px 10px;
-  font-size: 10px;
-}
+.replay-button { border: 1px solid #e7d7d3; border-radius: 999px; padding: 7px 10px; font-size: 10px; }
 .debug-panel {
   margin-top: 12px;
   padding: 14px;
@@ -127,13 +100,7 @@
   background: #fffaf8;
   box-shadow: 0 12px 35px #70473c12;
 }
-.debug-heading {
-  margin-bottom: 12px;
-  color: #80716b;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
+.debug-heading { margin-bottom: 12px; color: #80716b; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
 .debug-heading button { font-size: 20px; }
 .debug-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .debug-state {
@@ -151,15 +118,8 @@
 .debug-state:hover, .debug-state.active { border-color: #d6a5bb; background: #f9edf2; color: #864f6d; }
 .debug-panel p { margin: 11px 0 0; color: #958781; font-size: 10px; line-height: 1.5; }
 .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 @media (hover: none) {
   .avatar-topline { position: static; opacity: 1; pointer-events: auto; padding: 0 0 8px; }
@@ -168,6 +128,4 @@
 @media (prefers-reduced-motion: reduce) {
   .avatar-image-current, .avatar-image-outgoing { transition: none !important; }
 }
-@media (max-width: 520px) {
-  .debug-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+@media (max-width: 520px) { .debug-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
