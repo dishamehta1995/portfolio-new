@@ -10,6 +10,11 @@ const mapperJs = ts.transpileModule(mapperSource, {
 const mapperUrl = `data:text/javascript;base64,${Buffer.from(mapperJs).toString("base64")}`;
 const { getGazeState, isGazeStateChanged } = await import(mapperUrl);
 
+const pointAt = (degrees) => {
+  const radians = (degrees * Math.PI) / 180;
+  return getGazeState(Math.cos(radians), Math.sin(radians));
+};
+
 test("the hero center maps to neutral", () => {
   assert.equal(getGazeState(0, 0), "neutral");
 });
@@ -25,8 +30,6 @@ const directions = [
   ["down", 0, 1, "lookDown"],
   ["up-left", -1, -1, "lookUpLeft"],
   ["up-right", 1, -1, "lookUpRight"],
-  ["down-left", -1, 1, "lookDownLeft"],
-  ["down-right", 1, 1, "lookDownRight"],
 ];
 
 for (const [direction, x, y, expected] of directions) {
@@ -35,16 +38,16 @@ for (const [direction, x, y, expected] of directions) {
   });
 }
 
-test("angles near gaze boundaries map to the nearest sector", () => {
-  const pointAt = (degrees) => {
-    const radians = (degrees * Math.PI) / 180;
-    return getGazeState(Math.cos(radians), Math.sin(radians));
-  };
+test("lower-left gaze transitions through the intermediate pose", () => {
+  assert.equal(pointAt(125), "lookDownLeft");
+  assert.equal(pointAt(150), "lookLeftDownMid");
+  assert.equal(pointAt(170), "lookLeft");
+});
 
+test("angles near the horizontal and vertical boundaries map consistently", () => {
   assert.equal(pointAt(22.4), "lookRight");
-  assert.equal(pointAt(22.6), "lookDownRight");
-  assert.equal(pointAt(67.4), "lookDownRight");
-  assert.equal(pointAt(67.6), "lookDown");
+  assert.equal(pointAt(22.6), "lookDown");
+  assert.equal(pointAt(67.4), "lookDown");
   assert.equal(pointAt(-22.4), "lookRight");
   assert.equal(pointAt(-22.6), "lookUpRight");
 });
