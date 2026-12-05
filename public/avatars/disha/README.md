@@ -1,21 +1,23 @@
 # Disha avatar assets
 
-Copy the 15 supplied WebP files into this directory with these exact filenames:
+Add the 15 cleaned transparent PNG files from the `disha-avatar-transparent.zip` archive to this directory.
 
-1. 01-idle.webp
-2. 02-wave-start.webp
-3. 03-wave.webp
-4. 04-wave-end.webp
-5. 05-neutral.webp
-6. 06-look-left.webp
-7. 07-look-up-left.webp
-8. 08-look-up.webp
-9. 09-look-up-right.webp
-10. 10-look-right.webp
-11. 11-look-down-right.webp
-12. 12-look-down.webp
-13. 13-look-down-left.webp
-14. 14-typing.webp
-15. 15-focused.webp
+Expected filenames:
 
-The original images are intentionally kept as complete compositions, including their backgrounds and embedded state labels.
+1. 01-idle.png
+2. 02-wave-start.png
+3. 03-wave.png
+4. 04-wave-end.png
+5. 05-neutral.png
+6. 06-look-left.png
+7. 07-look-up-left.png
+8. 08-look-up.png
+9. 09-look-up-right.png
+10. 10-look-right.png
+11. 11-look-down-right.png
+12. 12-look-down.png
+13. 13-look-down-left.png
+14. 14-typing.png
+15. 15-focused.png
+
+The outer background and embedded state captions are removed. The laptop and its lavender label plate remain part of the original avatar artwork.
