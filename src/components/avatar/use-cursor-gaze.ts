@@ -1,69 +1,79 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { getGazeState, type GazeState } from "./gaze-mapper";
+import { useEffect, useRef, useState } from "react";
+import { getGazeState, isGazeStateChanged, type GazeState } from "./gaze-mapper";
 
 const REGION_ID = "hero-interaction-region";
-const STATE_SETTLE_MS = 75;
 
 export function useCursorGaze(enabled: boolean) {
   const [gaze, setGaze] = useState<GazeState>("neutral");
   const frameRef = useRef<number | null>(null);
-  const settleRef = useRef<number | null>(null);
-  const pendingRef = useRef<GazeState>("neutral");
-
-  const handlePointerMove = useCallback((event: PointerEvent) => {
-    const region = document.getElementById(REGION_ID);
-    if (!region) return;
-    const rect = region.getBoundingClientRect();
-
-    if (
-      event.clientX < rect.left || event.clientX > rect.right ||
-      event.clientY < rect.top || event.clientY > rect.bottom ||
-      !rect.width || !rect.height
-    ) return;
-
-    const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    const y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-    pendingRef.current = getGazeState(x, y);
-
-    if (frameRef.current !== null) return;
-    frameRef.current = window.requestAnimationFrame(() => {
-      frameRef.current = null;
-      if (settleRef.current !== null) window.clearTimeout(settleRef.current);
-      settleRef.current = window.setTimeout(() => {
-        setGaze((current) => current === pendingRef.current ? current : pendingRef.current);
-        settleRef.current = null;
-      }, STATE_SETTLE_MS);
-    });
-  }, []);
+  const pointerRef = useRef<{ clientX: number; clientY: number } | null>(null);
+  const gazeRef = useRef<GazeState>("neutral");
 
   useEffect(() => {
+    const commitGaze = (next: GazeState) => {
+      if (!isGazeStateChanged(gazeRef.current, next)) return;
+      gazeRef.current = next;
+      setGaze(next);
+    };
+
     if (!enabled) {
-      setGaze("neutral");
+      pointerRef.current = null;
+      commitGaze("neutral");
       return;
     }
+
     const region = document.getElementById(REGION_ID);
     if (!region) return;
 
-    const onLeave = () => {
-      if (settleRef.current !== null) window.clearTimeout(settleRef.current);
-      settleRef.current = null;
-      pendingRef.current = "neutral";
-      setGaze("neutral");
+    const processPointer = () => {
+      frameRef.current = null;
+      const pointer = pointerRef.current;
+      if (!pointer) return;
+
+      const rect = region.getBoundingClientRect();
+      if (!rect.width || !rect.height) {
+        commitGaze("neutral");
+        return;
+      }
+
+      if (
+        pointer.clientX < rect.left || pointer.clientX > rect.right ||
+        pointer.clientY < rect.top || pointer.clientY > rect.bottom
+      ) {
+        commitGaze("neutral");
+        return;
+      }
+
+      const x = ((pointer.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = ((pointer.clientY - rect.top) / rect.height) * 2 - 1;
+      commitGaze(getGazeState(x, y));
     };
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    const onPointerMove = (event: PointerEvent) => {
+      pointerRef.current = { clientX: event.clientX, clientY: event.clientY };
+      if (frameRef.current !== null) return;
+      frameRef.current = window.requestAnimationFrame(processPointer);
+    };
+
+    const onLeave = () => {
+      pointerRef.current = null;
+      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+      frameRef.current = null;
+      commitGaze("neutral");
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
     region.addEventListener("pointerleave", onLeave);
     return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointermove", onPointerMove);
       region.removeEventListener("pointerleave", onLeave);
       if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
-      if (settleRef.current !== null) window.clearTimeout(settleRef.current);
       frameRef.current = null;
-      settleRef.current = null;
+      pointerRef.current = null;
     };
-  }, [enabled, handlePointerMove]);
+  }, [enabled]);
 
   return gaze;
 }

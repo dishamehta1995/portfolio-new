@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { GSAPTimeline } from "gsap";
 import { ASSET_LABELS, AVATAR_ASSETS, GAZE_ASSETS, type AvatarState } from "./avatar-assets";
 import { useCursorGaze } from "./use-cursor-gaze";
 import "./avatar.css";
@@ -10,29 +9,73 @@ import "./avatar.css";
 type ExperienceMode = "intro" | "interactive";
 type DebugMode = "off" | "on";
 
+function waitForImage(image: HTMLImageElement): Promise<void> {
+  if (typeof image.decode === "function") return image.decode();
+  if (image.complete) {
+    return image.naturalWidth > 0
+      ? Promise.resolve()
+      : Promise.reject(new Error(`Unable to load avatar image: ${image.src}`));
+  }
+
+  return new Promise((resolve, reject) => {
+    image.addEventListener("load", () => resolve(), { once: true });
+    image.addEventListener("error", () => reject(new Error(`Unable to load avatar image: ${image.src}`)), {
+      once: true,
+    });
+  });
+}
+
 export function AvatarExperience() {
   const [mode, setMode] = useState<ExperienceMode>("intro");
   const [debug, setDebug] = useState<DebugMode>("off");
   const [manualState, setManualState] = useState<AvatarState>("idle");
   const [reducedMotion, setReducedMotion] = useState(false);
   const [introReplay, setIntroReplay] = useState(0);
+  const [gazeAssetsReady, setGazeAssetsReady] = useState(false);
   const [displayedState, setDisplayedState] = useState<AvatarState>("idle");
   const [outgoingState, setOutgoingState] = useState<AvatarState | null>(null);
   const [crossfading, setCrossfading] = useState(false);
+  const displayedStateRef = useRef<AvatarState>("idle");
+  const preloadedImagesRef = useRef<HTMLImageElement[]>([]);
   const timelineRef = useRef<GSAPTimeline | null>(null);
-  const gaze = useCursorGaze(mode === "interactive" && !reducedMotion);
+  const gaze = useCursorGaze(mode === "interactive" && gazeAssetsReady);
 
   useEffect(() => {
-    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
   }, []);
 
-  // Preload gaze images while the greeting runs, before pointer tracking is enabled.
   useEffect(() => {
-    GAZE_ASSETS.forEach((state) => {
+    let cancelled = false;
+    const images = GAZE_ASSETS.map((state) => {
       const image = new window.Image();
       image.decoding = "async";
       image.src = AVATAR_ASSETS[state];
+      return image;
     });
+
+    const preload = async () => {
+      const results = await Promise.allSettled(images.map(waitForImage));
+      if (cancelled) return;
+
+      const failures = results.flatMap((result, index) => {
+        if (result.status === "fulfilled") return [];
+        console.error(`Failed to load avatar gaze image: ${AVATAR_ASSETS[GAZE_ASSETS[index]]}`, result.reason);
+        return [result];
+      });
+      if (failures.length) return;
+
+      preloadedImagesRef.current = images;
+      setGazeAssetsReady(true);
+    };
+
+    void preload();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const finishIntroduction = useCallback(() => setMode("interactive"), []);
@@ -81,9 +124,16 @@ export function AvatarExperience() {
   }, [debug, manualState, mode, gaze]);
 
   useEffect(() => {
-    if (activeState === displayedState) return;
+    if (activeState === displayedStateRef.current) {
+      if (reducedMotion) {
+        setOutgoingState(null);
+        setCrossfading(false);
+      }
+      return;
+    }
 
-    setOutgoingState(displayedState);
+    setOutgoingState(displayedStateRef.current);
+    displayedStateRef.current = activeState;
     setDisplayedState(activeState);
     setCrossfading(false);
 
@@ -96,13 +146,13 @@ export function AvatarExperience() {
     const timeout = window.setTimeout(() => {
       setOutgoingState(null);
       setCrossfading(false);
-    }, 320);
+    }, 170);
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timeout);
     };
-  }, [activeState, displayedState, reducedMotion]);
+  }, [activeState, reducedMotion]);
 
   const replay = () => {
     timelineRef.current?.kill();
@@ -122,17 +172,35 @@ export function AvatarExperience() {
 
       <div id="avatar-interaction-surface" className="avatar-interaction-surface"
         aria-label="Interactive avatar. Move your pointer anywhere in the hero to change where the character looks.">
-        <div className={"avatar-image-wrap" + (outgoingState ? " has-outgoing" : "") + (crossfading ? " is-crossfading" : "")} data-state={activeState}>
-          {outgoingState && (
-            <Image src={AVATAR_ASSETS[outgoingState]} alt="" aria-hidden="true" fill unoptimized
-              sizes="(max-width: 760px) 92vw, 460px" className="avatar-image avatar-image-outgoing" />
-          )}
-          <Image src={AVATAR_ASSETS[displayedState]} alt={"Disha avatar: " + ASSET_LABELS[displayedState]}
-            fill priority unoptimized sizes="(max-width: 760px) 92vw, 460px"
-            className="avatar-image avatar-image-current" />
+        <div
+          className={
+            "avatar-image-wrap" +
+            (outgoingState ? " has-outgoing" : "") +
+            (crossfading ? " is-crossfading" : "")
+          }
+          data-state={activeState}
+        >
+          <Image
+            src={AVATAR_ASSETS[outgoingState ?? displayedState]}
+            alt=""
+            aria-hidden="true"
+            fill
+            unoptimized
+            sizes="(max-width: 760px) 92vw, 460px"
+            className="avatar-image avatar-image-outgoing"
+          />
+          <Image
+            src={AVATAR_ASSETS[displayedState]}
+            alt={"Disha avatar: " + ASSET_LABELS[displayedState]}
+            fill
+            priority
+            unoptimized
+            sizes="(max-width: 760px) 92vw, 460px"
+            className="avatar-image avatar-image-current"
+          />
         </div>
         <div className="avatar-hint" aria-live="polite">
-          {mode === "intro" ? "A little hello…" : "Move your cursor around me"}
+          {mode === "intro" ? "A little hello…" : gazeAssetsReady ? "Move your cursor around me" : "Loading avatar…"}
         </div>
       </div>
 

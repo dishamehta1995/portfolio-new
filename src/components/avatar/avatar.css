@@ -78,8 +78,7 @@
   object-position: center center;
   pointer-events: none;
   backface-visibility: hidden;
-  transform: translateZ(0);
-  will-change: opacity, filter;
+  will-change: opacity;
 }
 
 .avatar-image-current {
@@ -90,25 +89,29 @@
 
 .avatar-image-outgoing {
   z-index: 1;
-  opacity: 1;
+  opacity: 0;
   filter: blur(0);
 }
 
 .avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-current {
   opacity: 0;
-  filter: blur(5px);
+  filter: blur(1.5px);
+}
+
+.avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-outgoing {
+  opacity: 1;
 }
 
 .avatar-image-wrap.is-crossfading .avatar-image-current {
   opacity: 1;
   filter: blur(0);
-  transition: opacity 300ms ease, filter 300ms ease;
+  transition: opacity 150ms ease, filter 120ms ease;
 }
 
 .avatar-image-wrap.is-crossfading .avatar-image-outgoing {
   opacity: 0;
-  filter: blur(5px);
-  transition: opacity 300ms ease, filter 300ms ease;
+  filter: blur(1.5px);
+  transition: opacity 150ms ease, filter 120ms ease;
 }
 
 .avatar-hint {

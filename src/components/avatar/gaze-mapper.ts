@@ -12,6 +12,10 @@ export type GazeState = Extract<
   | "lookDownLeft"
 > | "neutral";
 
+export function isGazeStateChanged(current: GazeState, next: GazeState): boolean {
+  return current !== next;
+}
+
 export function getGazeState(
   normalizedX: number,
   normalizedY: number,
