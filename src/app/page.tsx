@@ -12,10 +12,10 @@ export default function Home() {
       <section className="hero" id="hero-interaction-region">
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot" /> SOFTWARE ENGINEER · BENGALURU</p>
-          <h1>Building things<br />for the <em>web.</em></h1>
+          <h1>Building<br />for the <em>web.</em></h1>
           <p className="hero-description">
-            Hello, I’m Disha — a frontend engineer drawn to thoughtful
-            interfaces, platform engineering and bringing ideas to life.
+            Hello, I’m Disha — a frontend engineer who enjoys thoughtful
+            interfaces and building the systems behind them.
           </p>
           <a className="primary-link" href="mailto:hello@mehtadisha.in">
             Let’s connect <span>↗</span>
@@ -30,13 +30,12 @@ export default function Home() {
           <p className="about-kicker">A LITTLE ABOUT ME</p>
           <h2>Curious by<br /><em>nature.</em></h2>
           <p className="about-description">
-            I turn complex problems into thoughtful, reliable experiences.
-            I care about the details people see — and the systems that make
-            those experiences work.
+            I turn complex problems into clear, reliable experiences —
+            from the interface people use to the platform that powers it.
           </p>
           <div className="about-focus">
-            <span className="about-label">EXPLORING</span>
-            <p>Frontend architecture <i>·</i> Developer experience <i>·</i> AI engineering</p>
+            <span className="about-label">WHAT I’M EXPLORING</span>
+            <p>Frontend architecture <i>·</i> Developer experience <i>·</i> AI</p>
           </div>
           <div className="about-bottom">
             <a href="https://github.com/dishamehta1995" target="_blank" rel="noreferrer">GITHUB ↗</a>
