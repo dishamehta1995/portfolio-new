@@ -11,7 +11,8 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      {/* Codespaces/browser tooling can inject body styles before hydration. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
