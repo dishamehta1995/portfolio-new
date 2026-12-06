@@ -195,7 +195,7 @@ export function AvatarScrollTransition() {
         {!ready && !failed && <span className="avatar-scroll-loading">Loading the little exit sequence…</span>}
         {failed && <span className="avatar-scroll-loading">Add laptop-exit-sequence.webp to public/avatars/disha/</span>}
         <span className="avatar-scroll-frame" aria-hidden="true">
-          {complete ? "SEE YOU IN THE NEXT SECTION" : `FRAME ${ready ? "·" : "—"} 16`}
+          {complete ? "SEE YOU IN THE NEXT SECTION" : `16-FRAME SEQUENCE`}
         </span>
       </div>
     </section>
