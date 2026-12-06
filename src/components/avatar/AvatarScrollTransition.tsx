@@ -27,6 +27,8 @@ export function AvatarScrollTransition() {
     let cancelled = false;
     let cleanupAnimation: (() => void) | undefined;
     let autoTween: { kill: () => void } | undefined;
+    let autoTrigger: { kill: () => void } | undefined;
+    let previousOverflow: string | null = null;
     const sprite = new window.Image();
     sprite.decoding = "async";
 
@@ -103,23 +105,40 @@ export function AvatarScrollTransition() {
             animation.kill();
           };
         } else {
-          const trigger = ScrollTrigger.create({
+          autoTrigger = ScrollTrigger.create({
             trigger: section,
-            start: "top 72%",
+            start: "top top",
+            end: "+=100%",
+            pin: true,
             once: true,
+            anticipatePin: 1,
             onEnter: () => {
+              previousOverflow = document.documentElement.style.overflow;
+              document.documentElement.style.overflow = "hidden";
               autoTween = gsap.to(playhead, {
                 frame: FRAME_COUNT - 1,
                 duration: 3.4,
                 ease: "none",
                 onUpdate: () => drawFrame(playhead.frame),
-                onComplete: () => setComplete(true),
+                onComplete: () => {
+                  setComplete(true);
+                  if (previousOverflow !== null) {
+                    document.documentElement.style.overflow = previousOverflow;
+                    previousOverflow = null;
+                  }
+                  autoTrigger?.kill();
+                  ScrollTrigger.refresh();
+                },
               });
             },
           });
           cleanupAnimation = () => {
-            trigger.kill();
+            autoTrigger?.kill();
             autoTween?.kill();
+            if (previousOverflow !== null) {
+              document.documentElement.style.overflow = previousOverflow;
+              previousOverflow = null;
+            }
           };
         }
 
