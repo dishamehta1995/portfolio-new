@@ -1,7 +1,7 @@
 export const AVATAR_ASSETS = {
   // Idle uses the first greeting-wave frame; working poses reuse center gaze assets.
   idle: "/avatars/disha/16-center-mid-wave-1.png",
-  neutral: "/avatars/disha/13-center-mid.png",
+  neutral: "/avatars/disha/16-center-mid-wave-1.png",
   typing: "/avatars/disha/12-center-mid-down.png",
   focused: "/avatars/disha/12-center-mid-down.png",
 
@@ -20,7 +20,7 @@ export const AVATAR_ASSETS = {
 
   centerDown: "/avatars/disha/11-center-down.png",
   centerMidDown: "/avatars/disha/12-center-mid-down.png",
-  centerMid: "/avatars/disha/13-center-mid.png",
+  centerMid: "/avatars/disha/16-center-mid-wave-1.png",
   centerMidUp: "/avatars/disha/14-center-mid-up.png",
   centerUp: "/avatars/disha/15-center-up.png",
 
