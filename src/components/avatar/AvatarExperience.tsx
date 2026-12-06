@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ASSET_LABELS, AVATAR_ASSETS, GAZE_ASSETS, type AvatarState } from "./avatar-assets";
+import { ASSET_LABELS, AVATAR_ASSETS, GAZE_ASSETS, WAVE_ASSETS, type AvatarState } from "./avatar-assets";
 import { useCursorGaze } from "./use-cursor-gaze";
 import "./avatar.css";
 
@@ -50,7 +50,9 @@ export function AvatarExperience() {
 
   useEffect(() => {
     let cancelled = false;
-    const images = GAZE_ASSETS.map((state) => {
+    // Decode every gaze pose and all five greeting frames before interaction.
+    const preloadAssets = [...GAZE_ASSETS, ...WAVE_ASSETS];
+    const images = preloadAssets.map((state) => {
       const image = new window.Image();
       image.decoding = "async";
       image.src = AVATAR_ASSETS[state];
@@ -63,7 +65,7 @@ export function AvatarExperience() {
 
       const failures = results.flatMap((result, index) => {
         if (result.status === "fulfilled") return [];
-        console.error(`Failed to load avatar gaze image: ${AVATAR_ASSETS[GAZE_ASSETS[index]]}`, result.reason);
+        console.error(`Failed to load avatar image: ${AVATAR_ASSETS[preloadAssets[index]]}`, result.reason);
         return [result];
       });
       if (failures.length) return;
@@ -97,15 +99,15 @@ export function AvatarExperience() {
       const playback = { step: 0 };
       timeline = gsap.timeline({ onComplete: finishIntroduction });
       timelineRef.current = timeline;
-      timeline
-        .call(() => setManualState("idle"))
-        .to(playback, { step: 1, duration: 0.45, ease: "none" })
-        .call(() => setManualState("waveStart"))
-        .to(playback, { step: 2, duration: 0.28, ease: "none" })
-        .to(playback, { step: 3, duration: 1.15, ease: "none" })
-        .call(() => setManualState("waveEnd"))
-        .to(playback, { step: 4, duration: 0.3, ease: "none" })
-        .call(() => setManualState("neutral"));
+      timeline.call(() => setManualState("idle"));
+
+      WAVE_ASSETS.forEach((state, index) => {
+        timeline!
+          .to(playback, { step: index + 1, duration: 0.16, ease: "none" })
+          .call(() => setManualState(state));
+      });
+
+      timeline.call(() => setManualState("neutral"));
     };
 
     void run();
