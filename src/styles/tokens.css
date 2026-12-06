@@ -10,7 +10,7 @@
   --font-size-xl: 14px;
   --font-size-2xl: 18px;
   --font-size-3xl: 20px;
-  --font-size-hero: clamp(68px, 6.3vw, 92px);
+  --font-size-hero: clamp(60px, 5.4vw, 80px);
   --font-size-section-title: clamp(48px, 6vw, 78px);
   --font-size-contact-title: clamp(54px, 8vw, 104px);
   --line-height-tight: 0.98;
