@@ -6,13 +6,86 @@ import { advanceWalkPhaseByScroll, getWalkFrameIndex } from "@/features/avatar/l
 import { WALK_FRAME_SOURCES, WALK_IDLE_SOURCE } from "@/features/avatar/lib/walk-assets";
 
 const CAREER = [
-  { number:"01", company:"Microsoft", role:"Software Engineer II", period:"JUL 2025 — PRESENT", intro:"Platform engineering for Teams Admin Center, supporting the shared foundations used by multiple product teams.", highlights:["Driving platform modernization across shared UI, infrastructure and release engineering","Building change-aware E2E quality systems and AI-powered engineering workflows","Identifying platform gaps and shaping cross-team initiatives"] },
-  { number:"02", company:"Target", role:"Senior Engineer", period:"JUL 2022 — JUN 2025", intro:"Customer-facing commerce experiences and reusable frontend foundations across Registry and post-purchase journeys.", highlights:["Worked across Registry, Lists, Post Purchase, STOF and Deals","Led Lists microsite architecture and configuration-driven UI initiatives","Reduced JavaScript bundle size by 86% and first-load payload by 79%"] },
-  { number:"03", company:"Amdocs", role:"Software Developer", period:"JUN 2021 — MAR 2022", intro:"Frontend application development with React, TypeScript and Redux.", highlights:["React and TypeScript application development","Frontend implementation and delivery workflows"] },
-  { number:"04", company:"Media.net", role:"UI Developer", period:"APR 2019 — JUN 2021", intro:"Web products and frontend experiences across browser-based applications and content platforms.", highlights:["Web application and browser-extension development","WordPress plugin and frontend development"] },
-  { number:"05", company:"OST Talent", role:"Front-end Developer", period:"SEP 2018 — MAR 2019", intro:"Responsive web development and bringing interface designs to life.", highlights:["Responsive UI implementation","Frontend interactions and animation"] },
-  { number:"06", company:"Yrals Digital", role:"Front-end Developer", period:"DEC 2017 — AUG 2018", intro:"Building production web interfaces and strengthening frontend fundamentals.", highlights:["Frontend development","Responsive web experiences"] },
-  { number:"07", company:"Online Becho", role:"Software Developer Intern", period:"JAN 2017 — MAY 2017", intro:"My first professional step into software development, learning by contributing to a working product team.", highlights:["Early software development experience"] },
+  {
+    number: "01",
+    company: "Microsoft",
+    role: "Software Engineer II",
+    period: "JUL 2025 — PRESENT",
+    intro: "Working on Teams Admin Center, where my focus has expanded from product features to the shared systems that help engineering teams build, validate and ship with confidence.",
+    highlights: [
+      "Driving platform modernization across shared architecture, libraries, CI/CD and design systems",
+      "Building AI-powered workflows for test engineering, product development and code review",
+      "Improving engineering quality through change-aware E2E validation and cross-team platform initiatives",
+    ],
+  },
+  {
+    number: "02",
+    company: "Target",
+    role: "Senior Engineer",
+    period: "JUL 2022 — JUN 2025",
+    intro: "A defining chapter in owning customer-facing commerce experiences — from frontend architecture and configuration-driven UI to performance and observability.",
+    highlights: [
+      "Architected the Lists microsite and dynamic routing foundations for Registry",
+      "Led CDUI initiatives and contributed to College List Assist and sponsored-content experiences",
+      "Reduced JavaScript bundle size by 86%, first-load payload by 79%, and Post Purchase load times by up to 8 seconds",
+    ],
+  },
+  {
+    number: "03",
+    company: "Amdocs",
+    role: "Software Developer · Level 2",
+    period: "JUN 2021 — MAR 2022",
+    intro: "Building stronger application-engineering foundations while working on telecom applications with React, TypeScript and Redux.",
+    highlights: [
+      "Developed, debugged and maintained frontend applications",
+      "Worked with Jenkins CI/CD, unit testing and code reviews",
+      "Supported and mentored junior developers and new joiners",
+    ],
+  },
+  {
+    number: "04",
+    company: "Media.net",
+    role: "UI Developer · Level 2",
+    period: "APR 2019 — JUN 2021",
+    intro: "Exploring the boundaries of frontend development through different product surfaces — not just conventional websites.",
+    highlights: [
+      "Built animation-rich websites and interactive web experiences",
+      "Developed custom WordPress plugins",
+      "Worked on browser extensions using JavaScript, React, TypeScript and Redux",
+    ],
+  },
+  {
+    number: "05",
+    company: "OST Talent",
+    role: "Front-end Developer",
+    period: "SEP 2018 — MAR 2019",
+    intro: "A chance to bring visual ideas to life through responsive web experiences and 3D animation.",
+    highlights: [
+      "Built mobile-responsive websites",
+      "Explored 3D and web animation using GSAP and Three.js",
+    ],
+  },
+  {
+    number: "06",
+    company: "Yrals Digital",
+    role: "Front-end Developer",
+    period: "DEC 2017 — AUG 2018",
+    intro: "An early product-development chapter focused on learning how frontend ideas become working features.",
+    highlights: [
+      "Worked on frontend product development with React and Redux",
+      "Contributed to product improvements, new features and code reviews",
+    ],
+  },
+  {
+    number: "07",
+    company: "Online Becho",
+    role: "Software Developer Intern",
+    period: "JAN 2017 — MAY 2017",
+    intro: "My first professional step into software development — the beginning of learning by building alongside a product team.",
+    highlights: [
+      "Started gaining hands-on experience in a professional software development environment",
+    ],
+  },
 ];
 const WALK_CYCLES_PER_SCROLL = 6.25;
 const WALK_ENTRANCE_CYCLES_PER_SCROLL = WALK_CYCLES_PER_SCROLL;
