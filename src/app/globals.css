@@ -440,3 +440,60 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) {
   .avatar-scroll-transition { min-height: auto; }
 }
+
+/* Laptop exit sequence: fixed 16:9 frame and compact playback selector */
+.avatar-scroll-stage {
+  aspect-ratio: 404 / 225;
+  background: #f7dfe5;
+}
+.avatar-scroll-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.avatar-playback-controls {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 22px;
+}
+.avatar-playback-controls > span {
+  color: #80636d;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.avatar-mode-switch {
+  display: inline-flex;
+  width: fit-content;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid #d9bdc7;
+  border-radius: 999px;
+  background: #fdf4f6;
+}
+.avatar-mode-switch button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: transparent;
+  color: #80636d;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.avatar-mode-switch button[aria-pressed="true"] {
+  background: #30252a;
+  color: #fff9f8;
+}
+.avatar-mode-switch button:focus-visible {
+  outline: 2px solid #a65f7e;
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .avatar-scroll-stage {
+    width: min(100%, 560px);
+  }
+  .avatar-playback-controls { margin-bottom: 16px; }
+}
