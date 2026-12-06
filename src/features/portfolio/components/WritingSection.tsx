@@ -4,7 +4,7 @@ import { writingIdeas } from "../data/portfolio";
 export function WritingSection() {
   return (
     <Section className="section writing-section" id="writing">
-      <div className="section-kicker"><span>06</span><span>NOTES FROM THE PROCESS</span></div>
+      <div className="section-kicker"><span>05</span><span>NOTES FROM THE PROCESS</span></div>
       <div className="section-heading-row">
         <h2>Things I’m<br /><em>thinking about.</em></h2>
         <p>Ideas, lessons and technical deep-dives I want to write down as I learn and build.</p>
