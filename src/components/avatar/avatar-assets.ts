@@ -1,5 +1,5 @@
 export const AVATAR_ASSETS = {
-  idle: "/avatars/disha/01-idle.png",
+  idle: "/avatars/disha/13-center-mid.png",
   neutral: "/avatars/disha/13-center-mid.png",
 
   // Cursor gaze grid: 3 horizontal zones × 5 vertical zones.
@@ -24,8 +24,8 @@ export const AVATAR_ASSETS = {
   // Intro / working poses remain separate from cursor gaze.
   waveStart: "/avatars/disha/02-wave-start.png",
   waveEnd: "/avatars/disha/13-wave-end.png",
-  typing: "/avatars/disha/14-typing.png",
-  focused: "/avatars/disha/15-focused.png",
+  typing: "/avatars/disha/12-center-mid-down.png",
+  focused: "/avatars/disha/12-center-mid-down.png",
 } as const;
 
 export type AvatarState = keyof typeof AVATAR_ASSETS;
