@@ -1,6 +1,6 @@
 export const AVATAR_ASSETS = {
-  // Idle and working poses reuse the supplied center gaze assets.
-  idle: "/avatars/disha/13-center-mid.png",
+  // Idle uses the first greeting-wave frame; working poses reuse center gaze assets.
+  idle: "/avatars/disha/16-center-mid-wave-1.png",
   neutral: "/avatars/disha/13-center-mid.png",
   typing: "/avatars/disha/12-center-mid-down.png",
   focused: "/avatars/disha/12-center-mid-down.png",
@@ -52,8 +52,7 @@ export const GAZE_ASSETS = [
   "farRightUp",
 ] as const satisfies readonly AvatarState[];
 
-export const WAVE_ASSETS = ["wave1", "wave2", "wave3", "wave4", "wave5"] as const
-  satisfies readonly AvatarState[];
+export const WAVE_ASSETS = ["wave1", "wave2", "wave3", "wave4", "wave5"] as const satisfies readonly AvatarState[];
 
 export const ASSET_LABELS: Record<AvatarState, string> = {
   idle: "Idle / Center",
