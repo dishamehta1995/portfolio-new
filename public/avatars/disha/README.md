@@ -21,3 +21,15 @@ Expected filenames:
 15. 15-focused.png
 
 The outer background and embedded state captions are removed. The laptop and its lavender label plate remain part of the original avatar artwork.
+
+## Laptop exit animation
+
+Place `laptop-exit-sequence.webp` in this directory.
+
+- Sprite dimensions: 1616 × 900 px
+- Grid: 4 columns × 4 rows
+- Frame dimensions: 404 × 225 px
+- Order: left-to-right, top-to-bottom
+- Source: supplied 16-frame laptop-to-exit storyboard collage
+
+The React component `src/components/avatar/AvatarScrollTransition.tsx` expects this exact filename and path.
