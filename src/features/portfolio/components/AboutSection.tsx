@@ -1,5 +1,6 @@
 import { Link } from "@/components/ui/Link";
 import { Section } from "@/components/ui/Section";
+import { CareerJourney } from "./CareerJourney";
 
 export function AboutSection() {
   return (
@@ -14,7 +15,9 @@ export function AboutSection() {
           <Link className="inline-link" href="https://www.linkedin.com/in/disha-mehta-200449105/" target="_blank" rel="noreferrer" variant="inline">More about my journey on LinkedIn ↗</Link>
         </div>
       </div>
-      <div className="experience-strip">
+      <CareerJourney />
+      {/* Experience snapshot replaced by the scroll-linked career journey. */}
+      <div className="experience-strip" hidden>
         <div><span className="strip-label">CURRENTLY</span><strong>Software Engineer II</strong><span>Microsoft · 2025 — Present</span></div>
         <div><span className="strip-label">PREVIOUSLY</span><strong>Senior Engineer</strong><span>Target · 2022 — 2025</span></div>
         <div><span className="strip-label">FOCUSING ON</span><strong>Platforms · AI · Products</strong><span>Learning by building</span></div>
