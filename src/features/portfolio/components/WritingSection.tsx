@@ -1,8 +1,9 @@
+import { Section } from "@/components/ui/Section";
 import { writingIdeas } from "../data/portfolio";
 
 export function WritingSection() {
   return (
-    <section className="section writing-section" id="writing">
+    <Section className="section writing-section" id="writing">
       <div className="section-kicker"><span>05</span><span>NOTES FROM THE PROCESS</span></div>
       <div className="section-heading-row">
         <h2>Things I’m<br /><em>thinking about.</em></h2>
@@ -15,6 +16,6 @@ export function WritingSection() {
           </article>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,0 +1,55 @@
+:root {
+  --font-family-sans: Arial, Helvetica, sans-serif;
+  --font-family-serif: Georgia, "Times New Roman", serif;
+  --font-size-2xs: 8px;
+  --font-size-xs: 9px;
+  --font-size-sm: 10px;
+  --font-size-md: 11px;
+  --font-size-base: 12px;
+  --font-size-lg: 13px;
+  --font-size-xl: 14px;
+  --font-size-2xl: 18px;
+  --font-size-3xl: 20px;
+  --font-size-hero: clamp(68px, 6.3vw, 92px);
+  --font-size-section-title: clamp(48px, 6vw, 78px);
+  --font-size-contact-title: clamp(54px, 8vw, 104px);
+  --line-height-tight: 0.98;
+  --line-height-heading: 1.08;
+  --line-height-body: 1.8;
+  --line-height-relaxed: 1.9;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --border-width-thin: 1px;
+  --border-width-focus: 2px;
+  --radius-sm: 3px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+  --shadow-panel: 0 12px 35px rgb(0 0 0 / 9%);
+
+  --motion-fast: 160ms;
+  --motion-standard: 180ms;
+  --motion-theme: 220ms;
+  --easing-standard: ease;
+
+  --layout-content-width: 1440px;
+  --layout-page-gutter: 56px;
+  --layout-copy-width: 500px;
+  --layout-avatar-width: 450px;
+  --breakpoint-small: 460px;
+  --breakpoint-medium: 700px;
+  --breakpoint-tablet: 800px;
+  --breakpoint-wide: 900px;
+  --breakpoint-content: 1120px;
+}

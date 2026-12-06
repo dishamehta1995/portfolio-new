@@ -53,6 +53,9 @@ export const GAZE_ASSETS = [
 ] as const satisfies readonly AvatarState[];
 
 export const WAVE_ASSETS = ["wave1", "wave2", "wave3", "wave4", "wave5"] as const satisfies readonly AvatarState[];
+export const WAVE_PRELOAD_ASSETS = WAVE_ASSETS.filter(
+  (state) => AVATAR_ASSETS[state] !== AVATAR_ASSETS.idle,
+);
 
 export const ASSET_LABELS: Record<AvatarState, string> = {
   idle: "Idle / Center",

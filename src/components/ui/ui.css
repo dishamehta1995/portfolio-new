@@ -1,0 +1,108 @@
+.ui-button,
+.ui-icon-button {
+  appearance: none;
+  border: var(--border-width-thin) solid transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.ui-button--solid {
+  background: var(--color-action-background);
+  color: var(--color-action-foreground);
+}
+
+.ui-button--quiet {
+  background: transparent;
+  color: inherit;
+}
+
+.ui-button--small {
+  min-height: 32px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.ui-button--medium {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-base);
+}
+
+.ui-icon-button {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.ui-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ui-link--primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: 14px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-action-background);
+  color: var(--color-action-foreground);
+  font-size: var(--font-size-base);
+  transition: transform var(--motion-standard) var(--easing-standard), background var(--motion-standard) var(--easing-standard);
+}
+
+.ui-link--primary:hover {
+  transform: translateY(-2px);
+  background: var(--color-action-hover);
+  color: var(--color-action-hover-foreground);
+}
+
+.ui-link--text,
+.ui-link--inline {
+  color: var(--color-accent);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.ui-link--text:hover,
+.ui-link--inline:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ui-link--navigation {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-2xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: color var(--motion-fast) var(--easing-standard);
+}
+
+.ui-link--navigation:hover {
+  color: var(--color-accent);
+}
+
+.ui-link--unstyled {
+  color: inherit;
+}
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-link--primary,
+  .ui-link--navigation {
+    transition: none;
+  }
+}

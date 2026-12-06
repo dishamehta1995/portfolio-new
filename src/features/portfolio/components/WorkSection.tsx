@@ -1,8 +1,10 @@
+import { Badge } from "@/components/ui/Badge";
+import { Section } from "@/components/ui/Section";
 import { projects } from "../data/portfolio";
 
 export function WorkSection() {
   return (
-    <section className="section work-section" id="work">
+    <Section className="section work-section" id="work">
       <div className="section-kicker"><span>02</span><span>SELECTED WORK</span></div>
       <div className="section-heading-row">
         <h2>Work with<br /><em>real impact.</em></h2>
@@ -17,11 +19,11 @@ export function WorkSection() {
               <p>{project.summary}</p>
               <ul>{project.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
             </div>
-            <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            <div className="tag-row">{project.tags.map((tag) => <Badge key={tag}>{tag}</Badge>)}</div>
           </article>
         ))}
       </div>
       <p className="section-footnote">Detailed case studies, architecture diagrams and implementation notes are coming next.</p>
-    </section>
+    </Section>
   );
 }

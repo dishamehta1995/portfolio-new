@@ -14,13 +14,15 @@ export function AvatarExperience() {
   const [debug, setDebug] = useState(false);
   const [introReplay, setIntroReplay] = useState(0);
   const reducedMotion = useReducedMotion();
-  const gazeAssetsReady = useAvatarAssets();
-  const gaze = useCursorGaze(mode === "interactive" && gazeAssetsReady);
+  const { preloadWaveAssets, waveAssetsSettled, onWaveAssetSettled } = useAvatarAssets(!reducedMotion);
+  const gazeEnabled = mode === "interactive" && !reducedMotion;
+  const gaze = useCursorGaze(gazeEnabled);
 
   const finishIntroduction = useCallback(() => setMode("interactive"), []);
   const { manualState, selectState: selectManualState, reset } = useAvatarIntroduction({
     mode,
     reducedMotion,
+    assetsReady: waveAssetsSettled,
     replayKey: introReplay,
     onComplete: finishIntroduction,
   });
@@ -42,7 +44,9 @@ export function AvatarExperience() {
       mode={mode}
       debug={debug}
       activeState={activeState}
-      gazeAssetsReady={gazeAssetsReady}
+      gazeEnabled={gazeEnabled}
+      preloadWaveAssets={preloadWaveAssets}
+      onWaveAssetSettled={onWaveAssetSettled}
       onToggleDebug={() => setDebug((isDebugging) => !isDebugging)}
       onReplay={replay}
       onCloseDebug={() => setDebug(false)}

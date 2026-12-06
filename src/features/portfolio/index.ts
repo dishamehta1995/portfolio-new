@@ -1,3 +1,6 @@
+import "./styles/portfolio.css";
+
+export { PortfolioHero } from "./components/PortfolioHero";
 export { AboutSection } from "./components/AboutSection";
 export { AiLabSection } from "./components/AiLabSection";
 export { ContactSection } from "./components/ContactSection";

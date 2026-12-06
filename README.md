@@ -1,6 +1,6 @@
-# Portfolio Avatar Demo
+# Portfolio
 
-A lightweight Next.js App Router demo for an interactive avatar experience.
+A Next.js App Router portfolio with feature-owned UI, a small shared component layer, and an interactive avatar experience.
 
 ## Getting started
 
@@ -11,15 +11,36 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Avatar assets
+## Project structure
 
-Place the 15 supplied WebP images in `public/avatars/disha/` using the filenames documented in `public/avatars/disha/README.md`.
+- `src/app/` — routes, root layout, metadata, and global stylesheet entry point.
+- `src/features/avatar/` — avatar components, hooks, animation assets, and feature styles.
+- `src/features/portfolio/` — portfolio sections, content data, types, and styles.
+- `src/features/theme/` — theme preference logic and toggle component.
+- `src/components/ui/` — reusable buttons, links, badges, sections, and containers.
+- `src/components/layout/` — shared header and footer.
+- `src/styles/` — semantic design tokens, theme values, typography, and base styles.
 
-The app includes a generated placeholder until those assets are added. The introduction uses a dynamically loaded GSAP timeline; gaze direction is handled with lightweight React state and CSS transitions.
+Keep route files focused on composition. Put domain behavior and content with its feature; promote a component to `components/ui/` when it is generic and reused.
+
+## Styling and themes
+
+`src/styles/tokens.css` defines typography, spacing, borders, motion, and layout tokens. `src/styles/themes.css` maps semantic color variables for light and dark modes. The root layout applies a saved preference before the page paints; when no preference is saved, CSS follows the system color scheme. Feature styles live next to their owning feature.
+
+## Avatar assets and loading
+
+Avatar pose assets are in `public/avatars/disha/`. The first visible pose is prioritized through `next/image`. The greeting frames are requested after the initial render; gaze poses are fetched only when the corresponding state is shown. Next image optimization serves AVIF or WebP when supported, with the original PNGs retained as sources. The fixed aspect-ratio viewport keeps pose changes from shifting layout.
+
+The laptop exit sprite is expected at `public/avatars/disha/laptop-exit-sequence.webp`.
 
 ## Scripts
 
-- `npm run dev` — start the development server
-- `npm run build` — production build
-- `npm run start` — start the production server
-- `npm run lint` — run ESLint
+- `npm run dev` — start the development server.
+- `npm run lint` — run ESLint.
+- `npm run typecheck` — run the strict TypeScript check.
+- `npm test` — run unit tests.
+- `npm run test:avatar` — run avatar gaze-mapping tests.
+- `npm run check` — run lint, type-checking, and unit tests.
+- `npm run build` — create a production build.
+
+GitHub Actions runs `npm run check` and the production build on pushes and pull requests.

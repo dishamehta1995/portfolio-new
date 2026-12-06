@@ -8,6 +8,7 @@ type ExperienceMode = "intro" | "interactive";
 interface UseAvatarIntroductionOptions {
   mode: ExperienceMode;
   reducedMotion: boolean;
+  assetsReady: boolean;
   replayKey: number;
   onComplete: () => void;
 }
@@ -15,6 +16,7 @@ interface UseAvatarIntroductionOptions {
 export function useAvatarIntroduction({
   mode,
   reducedMotion,
+  assetsReady,
   replayKey,
   onComplete,
 }: UseAvatarIntroductionOptions) {
@@ -27,11 +29,13 @@ export function useAvatarIntroduction({
     let timeline: GSAPTimeline | undefined;
 
     const run = async () => {
-      if (reducedMotion) {
+      if (reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setManualState("neutral");
         onComplete();
         return;
       }
+
+      if (!assetsReady) return;
 
       const { gsap } = await import("gsap");
       if (cancelled) return;
@@ -57,7 +61,7 @@ export function useAvatarIntroduction({
       timeline?.kill();
       if (timelineRef.current === timeline) timelineRef.current = null;
     };
-  }, [mode, replayKey, reducedMotion, onComplete]);
+  }, [mode, replayKey, reducedMotion, assetsReady, onComplete]);
 
   const selectState = useCallback((state: AvatarState) => {
     timelineRef.current?.pause();

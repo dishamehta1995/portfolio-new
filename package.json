@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:avatar": "node --test src/features/avatar/lib/gaze-mapper.test.mjs"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "test:avatar": "node --test src/features/avatar/lib/gaze-mapper.test.mjs",
+    "check": "npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

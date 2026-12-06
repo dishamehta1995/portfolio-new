@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { HeroIntroduction } from "./HeroIntroduction";
+import { Header } from "@/components/layout/Header";
+import { AvatarExperience } from "./AvatarExperience";
 
 type PlaybackMode = "scroll" | "auto";
 
@@ -33,7 +34,9 @@ export function HeroExitExperience() {
     const scene = sceneRef.current;
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
-    if (!scene || !canvas || !context || reducedMotion) return;
+    const prefersReducedMotion = reducedMotion
+      || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!scene || !canvas || !context || prefersReducedMotion) return;
 
     let cancelled = false;
     let cleanup = () => {};
@@ -51,7 +54,7 @@ export function HeroExitExperience() {
     };
 
     const draw = (frameValue: number) => {
-      const avatar = scene.querySelector<HTMLElement>(".avatar-column");
+      const avatar = scene.querySelector<HTMLElement>(".avatar-animation-visual");
       if (!avatar || !sprite.complete || !sprite.naturalWidth) return;
 
       const frame = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(frameValue)));
@@ -97,10 +100,9 @@ export function HeroExitExperience() {
         gsap.registerPlugin(ScrollTrigger);
 
         const nav = scene.querySelector<HTMLElement>(".topbar");
-        const heroCopy = scene.querySelector<HTMLElement>(".hero-copy");
-        const avatar = scene.querySelector<HTMLElement>(".avatar-column");
-        const heroMeta = scene.querySelector<HTMLElement>(".hero-index");
-        const modeControl = scene.querySelector<HTMLElement>(".hero-mode-control");
+        const intro = scene.querySelector<HTMLElement>(".avatar-animation-intro");
+        const avatar = scene.querySelector<HTMLElement>(".avatar-animation-visual");
+        const modeControl = scene.querySelector<HTMLElement>(".avatar-animation-mode-control");
         const playhead = { frame: 0 };
 
         gsap.set(canvas, { autoAlpha: 0, transformOrigin: "50% 50%" });
@@ -108,9 +110,8 @@ export function HeroExitExperience() {
         const timeline = gsap.timeline({ paused: true });
         timeline.to(canvas, { autoAlpha: 1, duration: 0.2, ease: "power1.out" }, 0);
         if (nav) timeline.to(nav, { autoAlpha: 0, y: -14, duration: 0.28, ease: "power2.in" }, 0);
-        if (heroCopy) timeline.to(heroCopy, { autoAlpha: 0, y: -24, duration: 0.32, ease: "power2.in" }, 0);
+        if (intro) timeline.to(intro, { autoAlpha: 0, y: -24, duration: 0.32, ease: "power2.in" }, 0);
         if (avatar) timeline.to(avatar, { autoAlpha: 0, duration: 0.22, ease: "power1.in" }, 0);
-        if (heroMeta) timeline.to(heroMeta, { autoAlpha: 0, duration: 0.18 }, 0);
         if (modeControl) timeline.to(modeControl, { autoAlpha: 0, y: -8, duration: 0.18 }, 0);
         timeline.to(
           playhead,
@@ -193,23 +194,33 @@ export function HeroExitExperience() {
   }, [mode, reducedMotion]);
 
   return (
-    <section ref={sceneRef} className="hero-scene" aria-label="Portfolio introduction">
+    <section ref={sceneRef} className="avatar-animation-scene" aria-label="Avatar laptop exit animation">
       <canvas ref={canvasRef} className="hero-exit-canvas" aria-hidden="true" />
-      <HeroIntroduction
-        sectionPrefix="/"
-        modeControl={(
-          <div className="hero-mode-control" aria-label="Choose hero transition playback mode">
+      <div className="avatar-animation-scene__content">
+        <Header sectionPrefix="/" />
+        <div className="avatar-animation-hero">
+          <div className="avatar-animation-intro">
+            <p className="eyebrow"><span className="status-dot" /> AVATAR EXPERIMENT</p>
+            <h1>A little hello,<br />then <em>off we go.</em></h1>
+            <p className="avatar-animation-description">
+              Watch Disha’s avatar leave the laptop in a scroll-controlled 16-frame sequence.
+            </p>
+          </div>
+          <div className="avatar-animation-visual">
+            <AvatarExperience />
+          </div>
+        </div>
+        <div className="avatar-animation-mode-control" aria-label="Choose animation playback mode">
           <span>TRANSITION MODE</span>
-          <div className="hero-mode-switch">
+          <div className="avatar-animation-mode-switch">
             <button type="button" aria-pressed={mode === "scroll"} onClick={() => setMode("scroll")}>On scroll</button>
             <button type="button" aria-pressed={mode === "auto"} onClick={() => setMode("auto")}>Autoplay</button>
           </div>
-          <span className="hero-mode-status">
+          <span className="avatar-animation-mode-status">
             {reducedMotion ? "Reduced motion is enabled" : assetFailed ? "Add laptop-exit-sequence.webp to public/avatars/disha" : assetReady ? "16 frames · ready" : "Loading transition frames"}
           </span>
-          </div>
-        )}
-      />
+        </div>
+      </div>
     </section>
   );
 }
