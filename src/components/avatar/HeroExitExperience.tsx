@@ -110,7 +110,6 @@ export function HeroExitExperience() {
         }, 0.2);
 
         if (mode === "scroll") {
-          const scrollTween = gsap.to(timeline, { progress: 1, paused: true });
           const trigger = ScrollTrigger.create({
             trigger: scene,
             animation: timeline,
@@ -123,7 +122,6 @@ export function HeroExitExperience() {
           });
           cleanup = () => {
             trigger.kill();
-            scrollTween.kill();
             timeline.kill();
           };
         } else {
