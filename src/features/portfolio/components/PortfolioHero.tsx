@@ -26,7 +26,7 @@ export function PortfolioHero({ visual }: PortfolioHeroProps) {
               <Link className="text-link" href="#contact" variant="text">Have a project in mind?</Link>
             </div>
             <div className="portfolio-hero-meta">
-              <span>PLATFORM ENGINEERING</span><i /> <span>AI INITIATIVES</span><i /> <span>INDEPENDENT BUILDING</span>
+              <span>PLATFORM & SYSTEMS</span><i /> <span>AI ENGINEERING</span><i /> <span>PRODUCT BUILDING</span><i /> <span>TECHNICAL LEADERSHIP</span>
             </div>
           </div>
           <div className="portfolio-hero-visual">{visual}</div>
