@@ -582,7 +582,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
 @media (max-width: 800px) {
   .hero-scene { min-height: 760px; height: auto; }
-  .hero-scene-content { width: min(100% - 40px, 560px); min-height: 100svh; }
+  .hero-scene-content { width: min(calc(100% - 40px), 560px); min-height: 100svh; }
   .hero-scene .hero { min-height: 0; padding-bottom: 72px; }
   .hero-mode-control {
     right: 0;
