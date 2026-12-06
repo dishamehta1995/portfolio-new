@@ -497,3 +497,103 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   }
   .avatar-playback-controls { margin-bottom: 16px; }
 }
+
+/* One coordinated hero-to-exit scene */
+.hero-scene {
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  height: 100svh;
+  min-height: 620px;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  background: var(--paper);
+}
+.hero-scene-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: min(1440px, calc(100% - 112px));
+  height: 100%;
+  margin-inline: auto;
+}
+.hero-scene .hero {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 48px;
+}
+.hero-scene .hero-index { bottom: 12px; }
+.hero-exit-canvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: #f7dfe5;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.hero-mode-control {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--soft-text);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.hero-mode-switch {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.hero-mode-switch button {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.hero-mode-switch button[aria-pressed="true"] {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+.hero-mode-switch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.hero-mode-status { font-weight: 400; letter-spacing: 0; }
+
+@media (max-width: 800px) {
+  .hero-scene { min-height: 760px; height: auto; }
+  .hero-scene-content { width: min(100% - 40px, 560px); min-height: 100svh; }
+  .hero-scene .hero { min-height: 0; padding-bottom: 72px; }
+  .hero-mode-control {
+    right: 0;
+    bottom: 10px;
+    left: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .hero-mode-status { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-exit-canvas { display: none; }
+}
