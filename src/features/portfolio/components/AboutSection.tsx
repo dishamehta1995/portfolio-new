@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Section";
 export function AboutSection() {
   return (
     <Section className="section about-section" id="about">
-      <div className="section-kicker"><span>02</span><span>THE PERSON BEHIND THE PIXELS</span></div>
+      <div className="section-kicker"><span>01</span><span>THE PERSON BEHIND THE PIXELS</span></div>
       <div className="about-grid">
         <h2>I like understanding<br />how things <em>work.</em></h2>
         <div className="about-copy">
