@@ -8,12 +8,16 @@ export function WorkSection() {
       <div className="section-kicker"><span>02</span><span>SELECTED WORK</span></div>
       <div className="section-heading-row">
         <h2>Work with<br /><em>real impact.</em></h2>
-        <p>A selection of problems I’ve worked on across product engineering, platform infrastructure and personal exploration.</p>
+        <p>
+          A selection of engineering initiatives across enterprise platform
+          modernization, AI-powered workflows, quality engineering and
+          customer-facing commerce platforms.
+        </p>
       </div>
       <div className="project-grid">
         {projects.map((project) => (
           <article className={`project-card ${project.tone}`} key={project.number}>
-            <div className="project-topline"><span>{project.number} / CASE STUDY</span><span>{project.category}</span></div>
+            <div className="project-topline"><span>{project.number} / FEATURED WORK</span><span>{project.category}</span></div>
             <div className="project-content">
               <h3>{project.title}</h3>
               <p>{project.summary}</p>
@@ -23,7 +27,11 @@ export function WorkSection() {
           </article>
         ))}
       </div>
-      <p className="section-footnote">Detailed case studies, architecture diagrams and implementation notes are coming next.</p>
+      <p className="section-footnote">
+        Selected initiatives from my work at Microsoft and Target. Detailed
+        case studies will explore the problems, architecture decisions,
+        implementation and impact behind each project.
+      </p>
     </Section>
   );
 }
