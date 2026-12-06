@@ -1,6 +1,9 @@
 export const AVATAR_ASSETS = {
+  // Idle and working poses reuse the supplied center gaze assets.
   idle: "/avatars/disha/13-center-mid.png",
   neutral: "/avatars/disha/13-center-mid.png",
+  typing: "/avatars/disha/12-center-mid-down.png",
+  focused: "/avatars/disha/12-center-mid-down.png",
 
   // Cursor gaze grid: 3 horizontal zones × 5 vertical zones.
   farLeftDown: "/avatars/disha/01-far-left-down.png",
@@ -21,11 +24,12 @@ export const AVATAR_ASSETS = {
   centerMidUp: "/avatars/disha/14-center-mid-up.png",
   centerUp: "/avatars/disha/15-center-up.png",
 
-  // Intro / working poses remain separate from cursor gaze.
-  waveStart: "/avatars/disha/02-wave-start.png",
-  waveEnd: "/avatars/disha/13-wave-end.png",
-  typing: "/avatars/disha/12-center-mid-down.png",
-  focused: "/avatars/disha/12-center-mid-down.png",
+  // Five consecutive greeting-wave frames.
+  wave1: "/avatars/disha/16-center-mid-wave-1.png",
+  wave2: "/avatars/disha/17-center-mid-wave-2.png",
+  wave3: "/avatars/disha/18-center-mid-wave-3.png",
+  wave4: "/avatars/disha/19-center-mid-wave-4.png",
+  wave5: "/avatars/disha/20-center-mid-wave-5.png",
 } as const;
 
 export type AvatarState = keyof typeof AVATAR_ASSETS;
@@ -48,9 +52,14 @@ export const GAZE_ASSETS = [
   "farRightUp",
 ] as const satisfies readonly AvatarState[];
 
+export const WAVE_ASSETS = ["wave1", "wave2", "wave3", "wave4", "wave5"] as const
+  satisfies readonly AvatarState[];
+
 export const ASSET_LABELS: Record<AvatarState, string> = {
-  idle: "Idle",
+  idle: "Idle / Center",
   neutral: "Center",
+  typing: "Typing / Working",
+  focused: "Focused / Working",
   farLeftDown: "Far Left / Down",
   farLeftMidDown: "Far Left / Mid Down",
   farLeftMid: "Far Left",
@@ -66,8 +75,9 @@ export const ASSET_LABELS: Record<AvatarState, string> = {
   farRightMid: "Far Right",
   farRightMidUp: "Far Right / Mid Up",
   farRightUp: "Far Right / Up",
-  waveStart: "Say Hi — Start",
-  waveEnd: "Say Hi — End",
-  typing: "Typing / Working",
-  focused: "Focused / Working",
+  wave1: "Say Hi — Wave 1",
+  wave2: "Say Hi — Wave 2",
+  wave3: "Say Hi — Wave 3",
+  wave4: "Say Hi — Wave 4",
+  wave5: "Say Hi — Wave 5",
 };
