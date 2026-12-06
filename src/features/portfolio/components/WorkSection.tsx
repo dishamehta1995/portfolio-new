@@ -5,7 +5,7 @@ import { projects } from "../data/portfolio";
 export function WorkSection() {
   return (
     <Section className="section work-section" id="work">
-      <div className="section-kicker"><span>03</span><span>SELECTED WORK</span></div>
+      <div className="section-kicker"><span>02</span><span>SELECTED WORK</span></div>
       <div className="section-heading-row">
         <h2>Work with<br /><em>real impact.</em></h2>
         <p>
