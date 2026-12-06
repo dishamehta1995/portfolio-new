@@ -16,12 +16,6 @@ export function AboutSection() {
         </div>
       </div>
       <CareerJourney />
-      {/* Experience snapshot replaced by the scroll-linked career journey. */}
-      <div className="experience-strip" hidden>
-        <div><span className="strip-label">CURRENTLY</span><strong>Software Engineer II</strong><span>Microsoft · 2025 — Present</span></div>
-        <div><span className="strip-label">PREVIOUSLY</span><strong>Senior Engineer</strong><span>Target · 2022 — 2025</span></div>
-        <div><span className="strip-label">FOCUSING ON</span><strong>Platforms · AI · Products</strong><span>Learning by building</span></div>
-      </div>
     </Section>
   );
 }
