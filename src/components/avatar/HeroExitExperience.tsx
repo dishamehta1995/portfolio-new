@@ -128,7 +128,7 @@ export function HeroExitExperience() {
           let trigger: ReturnType<typeof ScrollTrigger.create> | undefined;
           trigger = ScrollTrigger.create({
             trigger: scene,
-            start: "top top+=1",
+            start: "top top-=1",
             end: () => "+=" + Math.round(window.innerHeight * 12),
             pin: true,
             anticipatePin: 1,
@@ -222,7 +222,7 @@ export function HeroExitExperience() {
             <button type="button" aria-pressed={mode === "auto"} onClick={() => setMode("auto")}>Autoplay</button>
           </div>
           <span className="hero-mode-status">
-            {assetFailed ? "Add the sprite asset to enable the transition" : assetReady ? "16 frames · ready" : "Loading transition frames"}
+            {reducedMotion ? "Reduced motion is enabled" : assetFailed ? "Add the sprite asset to enable the transition" : assetReady ? "16 frames · ready" : "Loading transition frames"}
           </span>
         </div>
       </div>
