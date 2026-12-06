@@ -51,16 +51,9 @@
   position: relative;
   overflow: hidden;
   clip-path: inset(0);
-  /* Match the page surface underneath transparent PNG pixels. This prevents
-     the page from flashing through alpha gaps while the two poses dissolve. */
-  background:
-    radial-gradient(ellipse at 50% 48%, var(--glow, #f7ecea) 0, transparent 70%),
-    var(--paper, #fcf8f5);
-  isolation: isolate;
   contain: layout paint size;
 }
 .avatar-image {
-  /* Both layers fill the exact same clipping viewport, pixel-for-pixel. */
   position: absolute;
   inset: 0;
   display: block;
@@ -70,32 +63,6 @@
   object-fit: cover;
   object-position: center center;
   pointer-events: none;
-  backface-visibility: hidden;
-  will-change: opacity;
-}
-.avatar-image-current {
-  z-index: 2;
-  opacity: 1;
-  filter: none;
-}
-.avatar-image-outgoing {
-  z-index: 1;
-  opacity: 0;
-  filter: none;
-}
-.avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-current {
-  opacity: 0;
-}
-.avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-outgoing {
-  opacity: 1;
-}
-.avatar-image-wrap.is-crossfading .avatar-image-current {
-  opacity: 1;
-  transition: opacity 140ms ease-out;
-}
-.avatar-image-wrap.is-crossfading .avatar-image-outgoing {
-  opacity: 0;
-  transition: opacity 140ms ease-out;
 }
 .avatar-hint {
   position: absolute;
@@ -154,9 +121,6 @@
 @media (hover: none) {
   .avatar-topline { position: static; opacity: 1; pointer-events: auto; padding: 0 0 8px; }
   .avatar-controls { position: static; opacity: 1; pointer-events: auto; padding-top: 8px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .avatar-image-current, .avatar-image-outgoing { transition: none !important; }
 }
 @media (max-width: 520px) { .debug-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 

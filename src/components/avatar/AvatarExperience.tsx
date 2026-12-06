@@ -32,10 +32,6 @@ export function AvatarExperience() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [introReplay, setIntroReplay] = useState(0);
   const [gazeAssetsReady, setGazeAssetsReady] = useState(false);
-  const [displayedState, setDisplayedState] = useState<AvatarState>("idle");
-  const [outgoingState, setOutgoingState] = useState<AvatarState | null>(null);
-  const [crossfading, setCrossfading] = useState(false);
-  const displayedStateRef = useRef<AvatarState>("idle");
   const preloadedImagesRef = useRef<HTMLImageElement[]>([]);
   const timelineRef = useRef<GSAPTimeline | null>(null);
   const gaze = useCursorGaze(mode === "interactive" && gazeAssetsReady);
@@ -124,37 +120,6 @@ export function AvatarExperience() {
     return gaze;
   }, [debug, manualState, mode, gaze]);
 
-  useEffect(() => {
-    if (activeState === displayedStateRef.current) {
-      if (reducedMotion) {
-        setOutgoingState(null);
-        setCrossfading(false);
-      }
-      return;
-    }
-
-    setOutgoingState(displayedStateRef.current);
-    displayedStateRef.current = activeState;
-    setDisplayedState(activeState);
-    setCrossfading(false);
-
-    if (reducedMotion) {
-      setOutgoingState(null);
-      return;
-    }
-
-    const frame = window.requestAnimationFrame(() => setCrossfading(true));
-    const timeout = window.setTimeout(() => {
-      setOutgoingState(null);
-      setCrossfading(false);
-    }, 170);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(timeout);
-    };
-  }, [activeState, reducedMotion]);
-
   const replay = () => {
     timelineRef.current?.kill();
     setManualState("idle");
@@ -173,31 +138,15 @@ export function AvatarExperience() {
 
       <div id="avatar-interaction-surface" className="avatar-interaction-surface"
         aria-label="Interactive avatar. Move your pointer anywhere in the hero to change where the character looks.">
-        <div
-          className={
-            "avatar-image-wrap" +
-            (outgoingState ? " has-outgoing" : "") +
-            (crossfading ? " is-crossfading" : "")
-          }
-          data-state={activeState}
-        >
+        <div className="avatar-image-wrap" data-state={activeState}>
           <Image
-            src={AVATAR_ASSETS[outgoingState ?? displayedState]}
-            alt=""
-            aria-hidden="true"
-            fill
-            unoptimized
-            sizes="(max-width: 760px) 92vw, 460px"
-            className="avatar-image avatar-image-outgoing"
-          />
-          <Image
-            src={AVATAR_ASSETS[displayedState]}
-            alt={"Disha avatar: " + ASSET_LABELS[displayedState]}
+            src={AVATAR_ASSETS[activeState]}
+            alt={"Disha avatar: " + ASSET_LABELS[activeState]}
             fill
             priority
             unoptimized
             sizes="(max-width: 760px) 92vw, 460px"
-            className="avatar-image avatar-image-current"
+            className="avatar-image"
           />
         </div>
         <div className="avatar-hint" aria-live="polite">
