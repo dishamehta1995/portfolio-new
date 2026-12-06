@@ -51,7 +51,11 @@
   position: relative;
   overflow: hidden;
   clip-path: inset(0);
-  background: transparent;
+  /* Match the page surface underneath transparent PNG pixels. This prevents
+     the page from flashing through alpha gaps while the two poses dissolve. */
+  background:
+    radial-gradient(ellipse at 50% 48%, var(--glow, #f7ecea) 0, transparent 70%),
+    var(--paper, #fcf8f5);
   isolation: isolate;
   contain: layout paint size;
 }
@@ -69,12 +73,30 @@
   backface-visibility: hidden;
   will-change: opacity;
 }
-.avatar-image-current { z-index: 2; opacity: 1; filter: blur(0); }
-.avatar-image-outgoing { z-index: 1; opacity: 0; filter: blur(0); }
-.avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-current { opacity: 0; filter: blur(1.5px); }
-.avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-outgoing { opacity: 1; }
-.avatar-image-wrap.is-crossfading .avatar-image-current { opacity: 1; filter: blur(0); transition: opacity 150ms ease, filter 120ms ease; }
-.avatar-image-wrap.is-crossfading .avatar-image-outgoing { opacity: 0; filter: blur(1.5px); transition: opacity 150ms ease, filter 120ms ease; }
+.avatar-image-current {
+  z-index: 2;
+  opacity: 1;
+  filter: none;
+}
+.avatar-image-outgoing {
+  z-index: 1;
+  opacity: 0;
+  filter: none;
+}
+.avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-current {
+  opacity: 0;
+}
+.avatar-image-wrap.has-outgoing:not(.is-crossfading) .avatar-image-outgoing {
+  opacity: 1;
+}
+.avatar-image-wrap.is-crossfading .avatar-image-current {
+  opacity: 1;
+  transition: opacity 140ms ease-out;
+}
+.avatar-image-wrap.is-crossfading .avatar-image-outgoing {
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
 .avatar-hint {
   position: absolute;
   z-index: 3;
