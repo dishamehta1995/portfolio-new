@@ -30,7 +30,6 @@ export function PortfolioHero({ visual }: PortfolioHeroProps) {
             </div>
           </div>
           <div className="portfolio-hero-visual">{visual}</div>
-          <span className="portfolio-hero-index">01 — A LITTLE INTRODUCTION</span>
         </section>
       </div>
     </section>
