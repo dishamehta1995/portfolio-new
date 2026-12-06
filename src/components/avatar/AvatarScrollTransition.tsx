@@ -55,8 +55,13 @@ export function AvatarScrollTransition() {
         FRAME_HEIGHT,
       );
       canvas.dataset.frame = String(safeFrame + 1).padStart(2, "0");
-      if (safeFrame === FRAME_COUNT - 1) setComplete(true);
-      else setComplete(false);
+      if (safeFrame === FRAME_COUNT - 1 && canvas.dataset.complete !== "true") {
+        canvas.dataset.complete = "true";
+        setComplete(true);
+      } else if (safeFrame < FRAME_COUNT - 1 && canvas.dataset.complete === "true") {
+        canvas.dataset.complete = "false";
+        setComplete(false);
+      }
     };
 
     const setup = async () => {
@@ -81,7 +86,6 @@ export function AvatarScrollTransition() {
           const animation = gsap.to(playhead, {
             frame: FRAME_COUNT - 1,
             ease: "none",
-            paused: true,
             onUpdate: () => drawFrame(playhead.frame),
           });
           const trigger = ScrollTrigger.create({
