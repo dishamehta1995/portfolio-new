@@ -31,6 +31,8 @@ Keep route files focused on composition. Put domain behavior and content with it
 
 Avatar pose assets are in `public/avatars/disha/`. The first visible pose is prioritized through `next/image`. The greeting frames are requested after the initial render; gaze poses are fetched only when the corresponding state is shown. Next image optimization serves AVIF or WebP when supported, with the original PNGs retained as sources. The fixed aspect-ratio viewport keeps pose changes from shifting layout.
 
+The career journey maps optimized transparent WebP poses from Slices 61–68 to scroll progress, advancing every 2% during both the entrance and pinned timeline; it resets to Slice 61 at the completed-scroll endpoint. Scrolling backward mirrors the avatar while keeping its gait moving forward. When scrolling pauses, it switches to the Slice 69 idle pose and resumes from the last walking frame. Frames load as the section approaches the viewport. The original PNG poses remain available in `public/avatars/disha/journey/`.
+
 The laptop exit sprite is expected at `public/avatars/disha/laptop-exit-sequence.webp`.
 
 ## Scripts
