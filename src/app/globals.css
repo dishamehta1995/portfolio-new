@@ -343,7 +343,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   isolation: isolate;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0,, 1.18fr);
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
   align-items: center;
   gap: clamp(24px, 5vw, 76px);
   overflow: hidden;
