@@ -1,5 +1,6 @@
 import { AvatarExperience } from "@/components/avatar/AvatarExperience";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AvatarScrollTransition } from "@/components/avatar/AvatarScrollTransition";
 
 const projects = [
   {
@@ -113,6 +114,8 @@ export default function Home() {
         <div className="avatar-column"><AvatarExperience /></div>
         <span className="hero-index">01 — A LITTLE INTRODUCTION</span>
       </section>
+
+      <AvatarScrollTransition />
 
       <section className="section about-section" id="about">
         <div className="section-kicker"><span>01</span><span>THE PERSON BEHIND THE PIXELS</span></div>
