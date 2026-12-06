@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AvatarExperience } from "@/components/avatar/AvatarExperience";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { HeroIntroduction } from "./HeroIntroduction";
 
 type PlaybackMode = "scroll" | "auto";
 
@@ -140,8 +139,7 @@ export function HeroExitExperience() {
             timeline.kill();
           };
         } else {
-          let trigger: ReturnType<typeof ScrollTrigger.create> | undefined;
-          trigger = ScrollTrigger.create({
+          const trigger = ScrollTrigger.create({
             trigger: scene,
             start: "top top",
             end: () => `+=${Math.round(window.innerHeight * 3)}`,
@@ -151,14 +149,14 @@ export function HeroExitExperience() {
             onEnterBack: () => timeline.play(0),
           });
           timeline.eventCallback("onComplete", () => {
-            trigger?.kill(true);
+            trigger.kill(true);
             ScrollTrigger.refresh();
             window.requestAnimationFrame(() => {
-              document.querySelector("#about")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              document.querySelector("#animation-end")?.scrollIntoView({ behavior: "smooth", block: "start" });
             });
           });
           cleanup = () => {
-            trigger?.kill();
+            trigger.kill();
             timeline.kill();
           };
         }
@@ -197,43 +195,10 @@ export function HeroExitExperience() {
   return (
     <section ref={sceneRef} className="hero-scene" aria-label="Portfolio introduction">
       <canvas ref={canvasRef} className="hero-exit-canvas" aria-hidden="true" />
-      <div className="hero-scene-content">
-        <nav className="topbar" aria-label="Main navigation">
-          <a className="wordmark" href="#top">disha<span>.</span></a>
-          <div className="nav-center">
-            <a href="#about">ABOUT</a>
-            <a href="#work">WORK</a>
-            <a href="#engineering">ENGINEERING</a>
-            <a href="#ai-lab">AI LAB</a>
-            <a href="#writing">WRITING</a>
-          </div>
-          <div className="nav-actions">
-            <ThemeToggle />
-            <a className="nav-link" href="#contact">LET’S TALK ↗</a>
-          </div>
-        </nav>
-
-        <section className="hero" id="hero-interaction-region">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="status-dot" /> SOFTWARE ENGINEER · BENGALURU</p>
-            <h1>Building things<br />for the <em>web.</em></h1>
-            <p className="hero-description">
-              Hello, I’m Disha — a software engineer who enjoys thoughtful interfaces,
-              scalable frontend platforms and bringing complex ideas to life.
-            </p>
-            <div className="hero-actions">
-              <a className="primary-link" href="#work">Explore my work <span>↘</span></a>
-              <a className="text-link" href="#contact">Have a project in mind?</a>
-            </div>
-            <div className="hero-meta">
-              <span>FRONTEND ENGINEERING</span><i /> <span>PLATFORM THINKING</span><i /> <span>AI EXPLORATION</span>
-            </div>
-          </div>
-          <div className="avatar-column"><AvatarExperience /></div>
-          <span className="hero-index">01 — A LITTLE INTRODUCTION</span>
-        </section>
-
-        <div className="hero-mode-control" aria-label="Choose hero transition playback mode">
+      <HeroIntroduction
+        sectionPrefix="/"
+        modeControl={(
+          <div className="hero-mode-control" aria-label="Choose hero transition playback mode">
           <span>TRANSITION MODE</span>
           <div className="hero-mode-switch">
             <button type="button" aria-pressed={mode === "scroll"} onClick={() => setMode("scroll")}>On scroll</button>
@@ -242,8 +207,9 @@ export function HeroExitExperience() {
           <span className="hero-mode-status">
             {reducedMotion ? "Reduced motion is enabled" : assetFailed ? "Add laptop-exit-sequence.webp to public/avatars/disha" : assetReady ? "16 frames · ready" : "Loading transition frames"}
           </span>
-        </div>
-      </div>
+          </div>
+        )}
+      />
     </section>
   );
 }

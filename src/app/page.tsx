@@ -1,4 +1,4 @@
-import { HeroExitExperience } from "@/components/avatar/HeroExitExperience";
+import { HomeHero } from "@/components/avatar/HomeHero";
 
 const projects = [
   {
@@ -78,7 +78,7 @@ const writingIdeas = [
 export default function Home() {
   return (
     <main className="page-shell" id="top">
-      <HeroExitExperience />
+      <HomeHero />
 
 
       <section className="section about-section" id="about">
