@@ -772,6 +772,7 @@
 .career-avatar-stage{display:grid;width:min(100%,300px);height:clamp(300px,38vw,430px);place-items:end center;overflow:hidden}
 .career-avatar-image{width:min(100%,258px);height:100%;aspect-ratio:132/220;background-image:url("/avatars/disha/journey/walk-cycle.webp");background-repeat:no-repeat;background-size:300% 100%;background-position:0 0;transition:transform 180ms ease}
 .career-avatar-stage.is-walking .career-avatar-image{animation:career-avatar-walk 690ms steps(3,end) infinite,career-avatar-bob 230ms ease-in-out infinite alternate}
+.career-avatar-stage.is-resting .career-avatar-image{background-image:url("/avatars/disha/journey/coffee-break.webp");background-size:100% 100%;background-position:center}
 .career-avatar-caption{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--color-text-secondary);font-size:var(--font-size-xs)}
 .career-avatar-status-dot{width:6px;height:6px;border-radius:50%;background:var(--color-status)}
 .career-avatar-stage.is-walking+.career-avatar-caption .career-avatar-status-dot{background:var(--color-accent)}
