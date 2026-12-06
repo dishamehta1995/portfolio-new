@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ASSET_LABELS, AVATAR_ASSETS, type AvatarState } from "./avatar-assets";
+import { ASSET_LABELS, AVATAR_ASSETS, type AvatarState } from "../lib/avatar-assets";
 
 const AVATAR_STATES = Object.keys(AVATAR_ASSETS) as AvatarState[];
 

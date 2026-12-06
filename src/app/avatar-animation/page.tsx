@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroExitExperience } from "@/components/avatar/HeroExitExperience";
+import { HeroExitExperience } from "@/features/avatar";
 
 export const metadata: Metadata = {
   title: "Avatar Animation — Disha Mehta",

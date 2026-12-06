@@ -24,12 +24,12 @@ test("the center dead zone remains neutral", () => {
 });
 
 const directions = [
-  ["left", -1, 0, "lookLeft"],
-  ["right", 1, 0, "lookRight"],
-  ["up", 0, -1, "lookUp"],
-  ["down", 0, 1, "lookDown"],
-  ["up-left", -1, -1, "lookUpLeft"],
-  ["up-right", 1, -1, "lookUpRight"],
+  ["left", -1, 0, "farLeftMid"],
+  ["right", 1, 0, "farRightMid"],
+  ["up", 0, -1, "centerUp"],
+  ["down", 0, 1, "centerDown"],
+  ["up-left", -1, -1, "farLeftUp"],
+  ["up-right", 1, -1, "farRightUp"],
 ];
 
 for (const [direction, x, y, expected] of directions) {
@@ -39,17 +39,17 @@ for (const [direction, x, y, expected] of directions) {
 }
 
 test("lower-left gaze transitions through the intermediate pose", () => {
-  assert.equal(pointAt(125), "lookDownLeft");
-  assert.equal(pointAt(150), "lookLeftDownMid");
-  assert.equal(pointAt(170), "lookLeft");
+  assert.equal(pointAt(125), "farLeftDown");
+  assert.equal(pointAt(150), "farLeftMidDown");
+  assert.equal(pointAt(170), "farLeftMid");
 });
 
 test("angles near the horizontal and vertical boundaries map consistently", () => {
-  assert.equal(pointAt(22.4), "lookRight");
-  assert.equal(pointAt(22.6), "lookDown");
-  assert.equal(pointAt(67.4), "lookDown");
-  assert.equal(pointAt(-22.4), "lookRight");
-  assert.equal(pointAt(-22.6), "lookUpRight");
+  assert.equal(pointAt(22.4), "farRightMidDown");
+  assert.equal(pointAt(22.6), "farRightMidDown");
+  assert.equal(pointAt(67.4), "farRightDown");
+  assert.equal(pointAt(-22.4), "farRightMidUp");
+  assert.equal(pointAt(-22.6), "farRightMidUp");
 });
 
 test("identical gaze states do not request an update", () => {

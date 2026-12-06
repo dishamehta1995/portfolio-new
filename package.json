@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:avatar": "node --test src/components/avatar/gaze-mapper.test.mjs"
+    "test:avatar": "node --test src/features/avatar/lib/gaze-mapper.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

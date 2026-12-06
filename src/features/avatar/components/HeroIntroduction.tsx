@@ -1,5 +1,5 @@
-import { AvatarExperience } from "@/components/avatar/AvatarExperience";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { ThemeToggle } from "@/features/theme";
+import { AvatarExperience } from "./AvatarExperience";
 
 interface HeroIntroductionProps {
   sectionPrefix?: string;

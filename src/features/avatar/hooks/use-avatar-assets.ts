@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AVATAR_ASSETS, GAZE_ASSETS, WAVE_ASSETS } from "./avatar-assets";
+import { AVATAR_ASSETS, GAZE_ASSETS, WAVE_ASSETS } from "../lib/avatar-assets";
 
 function waitForImage(image: HTMLImageElement): Promise<void> {
   if (typeof image.decode === "function") return image.decode();

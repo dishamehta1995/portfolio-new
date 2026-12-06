@@ -1,0 +1,6 @@
+export { AboutSection } from "./components/AboutSection";
+export { AiLabSection } from "./components/AiLabSection";
+export { ContactSection } from "./components/ContactSection";
+export { EngineeringSection } from "./components/EngineeringSection";
+export { WorkSection } from "./components/WorkSection";
+export { WritingSection } from "./components/WritingSection";

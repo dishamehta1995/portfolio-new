@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { WAVE_ASSETS, type AvatarState } from "./avatar-assets";
+import { WAVE_ASSETS, type AvatarState } from "../lib/avatar-assets";
 
 type ExperienceMode = "intro" | "interactive";
 

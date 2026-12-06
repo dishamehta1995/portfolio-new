@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getGazeState, isGazeStateChanged, type GazeState } from "./gaze-mapper";
+import { getGazeState, isGazeStateChanged, type GazeState } from "../lib/gaze-mapper";
 
 const REGION_ID = "hero-interaction-region";
 const AVATAR_ANCHOR_SELECTOR = ".avatar-image-wrap";
