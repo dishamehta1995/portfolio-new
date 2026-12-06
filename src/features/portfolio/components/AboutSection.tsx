@@ -8,16 +8,16 @@ export function AboutSection() {
       <div className="about-grid">
         <h2>I like understanding<br />how things <em>work.</em></h2>
         <div className="about-copy">
-          <p className="lead-copy">I’m a software engineer with a frontend foundation and a growing focus on the systems that make great products possible.</p>
-          <p>I’ve worked on customer-facing experiences, frontend performance, platform modernization and quality engineering. I enjoy moving between the details of an interface and the architecture underneath it — understanding constraints, making thoughtful trade-offs and building things that help other engineers move faster.</p>
-          <p>Outside of work, I’m exploring AI engineering through hands-on projects, keeping a learning journal, and making time for art and creative experiments.</p>
+          <p className="lead-copy">I’m an engineer with a frontend foundation and a passion for building the systems that make great products possible.</p>
+          <p>My work spans enterprise platform engineering, frontend architecture, performance and AI-powered engineering initiatives. I enjoy solving problems beyond individual features — understanding how systems behave, identifying gaps, evaluating trade-offs and building foundations that help engineering teams move faster.</p>
+          <p>Outside work, I’m constantly exploring. From understanding how LLMs work to building interactive learning tools and experimenting with AI-powered products, I like turning curiosity into something tangible. I also make time for art and creative experiments.</p>
           <Link className="inline-link" href="https://www.linkedin.com/in/disha-mehta-200449105/" target="_blank" rel="noreferrer" variant="inline">More about my journey on LinkedIn ↗</Link>
         </div>
       </div>
       <div className="experience-strip">
         <div><span className="strip-label">CURRENTLY</span><strong>Software Engineer II</strong><span>Microsoft · 2025 — Present</span></div>
         <div><span className="strip-label">PREVIOUSLY</span><strong>Senior Engineer</strong><span>Target · 2022 — 2025</span></div>
-        <div><span className="strip-label">FOCUSING ON</span><strong>Frontend → Platforms → AI</strong><span>Learning by building</span></div>
+        <div><span className="strip-label">FOCUSING ON</span><strong>Platforms · AI · Products</strong><span>Learning by building</span></div>
       </div>
     </Section>
   );
