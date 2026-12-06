@@ -1,12 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-
-const WALK_FRAMES = Array.from(
-  { length: 6 },
-  (_, index) => `/avatars/disha/journey/walk-${String(index + 1).padStart(2, "0")}.webp`,
-);
 
 const CAREER = [
   {
@@ -79,7 +73,6 @@ export function CareerJourney() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isWalking, setIsWalking] = useState(false);
-  const [frame, setFrame] = useState(0);
   const [activeCompany, setActiveCompany] = useState("Microsoft");
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -142,14 +135,6 @@ export function CareerJourney() {
     };
   }, [isVisible, reducedMotion]);
 
-  useEffect(() => {
-    if (!isWalking || reducedMotion) return;
-    const frameTimer = window.setInterval(() => {
-      setFrame((current) => (current + 1) % WALK_FRAMES.length);
-    }, 115);
-    return () => window.clearInterval(frameTimer);
-  }, [isWalking, reducedMotion]);
-
   return (
     <section className="career-journey" ref={sectionRef} aria-labelledby="career-journey-title">
       <div className="career-journey-heading">
@@ -186,14 +171,10 @@ export function CareerJourney() {
         <aside className="career-avatar-rail" aria-label="Animated avatar walking alongside the career timeline">
           <div className="career-avatar-sticky">
             <div className={`career-avatar-stage ${isWalking ? "is-walking" : "is-resting"}`}>
-              <Image
-                src={WALK_FRAMES[frame]}
-                alt="Illustrated avatar walking with a coffee mug"
-                width={240}
-                height={300}
-                priority={false}
-                sizes="(max-width: 800px) 180px, 280px"
+              <div
                 className="career-avatar-image"
+                role="img"
+                aria-label="Illustrated avatar walking with a coffee mug"
               />
             </div>
             <div className="career-avatar-caption" aria-live="polite">
