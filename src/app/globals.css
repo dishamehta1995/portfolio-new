@@ -336,3 +336,107 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   html { scroll-behavior: auto; }
   .experiment-row { transition: none; }
 }
+
+/* Scroll-scrubbed laptop-to-chair transition */
+.avatar-scroll-transition {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0,, 1.18fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 72px);
+  border-radius: 4px;
+  background: #f7dfe5;
+  color: #30252a;
+}
+.avatar-scroll-copy { position: relative; z-index: 1; max-width: 470px; }
+.scroll-transition-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: #80636d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+.scroll-transition-kicker i { width: 7px; height: 7px; border-radius: 50%; background: #73977c; }
+.avatar-scroll-copy h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(44px, 5.4vw, 72px);
+  font-weight: 400;
+  letter-spacing: -.075em;
+  line-height: .98;
+}
+.avatar-scroll-copy h2 em { color: #a65f7e; font-weight: 400; }
+.avatar-scroll-copy p {
+  max-width: 360px;
+  margin: 24px 0 34px;
+  color: #806f74;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.scroll-transition-instruction {
+  color: #80636d;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.avatar-scroll-stage {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  justify-self: end;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #f7dfe5;
+  aspect-ratio: 564 / 519;
+}
+.avatar-scroll-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.avatar-scroll-loading {
+  position: absolute;
+  inset: auto 16px 14px;
+  color: #80636d;
+  font-size: 10px;
+}
+.avatar-scroll-frame {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 8px 10px;
+  border: 1px solid #ffffff80;
+  border-radius: 999px;
+  background: #fff8f5b8;
+  color: #80636d;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+:root[data-theme="dark"] .avatar-scroll-transition {
+  color: #30252a;
+}
+@media (max-width: 800px) {
+  .avatar-scroll-transition {
+    min-height: 100svh;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 22px;
+    padding: 28px 20px;
+  }
+  .scroll-transition-kicker { margin-bottom: 18px; }
+  .avatar-scroll-copy h2 { font-size: clamp(42px, 11vw, 58px); }
+  .avatar-scroll-copy p { margin: 14px 0 18px; font-size: 11px; }
+  .avatar-scroll-stage { width: min(100%, 460px); justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-scroll-transition { min-height: auto; }
+}
