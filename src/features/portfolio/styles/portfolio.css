@@ -230,23 +230,19 @@
 }
 
 .work-section {
-  --work-desk-space: clamp(112px, 11.24vw, 156px);
-  padding-bottom: 0;
-}
-
-.work-section::after {
-  display: block;
-  height: calc(clamp(76px, 10vw, 138px) + var(--work-desk-space));
-  content: "";
+  position: relative;
+  --work-desk-space: clamp(125px, 12.49vw, 172px);
 }
 
 .work-desk-scene {
   position: sticky;
   z-index: 8;
   top: 100svh;
-  width: clamp(180px, 18vw, 250px);
+  width: clamp(200px, 20vw, 275px);
   height: 0;
   margin-left: auto;
+  --work-desk-right-shift: clamp(8px, 2vw, 24px);
+  margin-right: calc(-1 * var(--work-desk-right-shift));
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
@@ -258,6 +254,20 @@
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+.work-desk-scene.is-pinned {
+  position: fixed;
+  top: 100svh;
+  right: calc(var(--work-desk-fixed-right) - var(--work-desk-right-shift));
+  margin-right: 0;
+}
+
+.work-desk-scene.is-released {
+  position: absolute;
+  top: 100%;
+  right: calc(3.5% - var(--work-desk-right-shift));
+  margin-right: 0;
 }
 
 .work-desk-empty,
@@ -735,11 +745,11 @@
   }
 
   .work-desk-scene {
-    width: min(60vw, 190px);
+    width: min(64vw, 210px);
   }
 
   .work-section {
-    --work-desk-space: 112px;
+    --work-desk-space: clamp(112px, 40vw, 132px);
   }
 
   .project-card {

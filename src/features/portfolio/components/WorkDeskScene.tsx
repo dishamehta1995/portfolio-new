@@ -33,6 +33,8 @@ export function WorkDeskScene() {
   const lastPoseSource = useRef("");
   const [isReady, setIsReady] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [isPinned, setIsPinned] = useState(false);
+  const [isReleased, setIsReleased] = useState(false);
   const [poseSource, setPoseSource] = useState(WORK_DESK_ENTRANCE_SOURCES[0]);
 
   useEffect(() => {
@@ -56,12 +58,19 @@ export function WorkDeskScene() {
 
     const section = document.getElementById("work");
     const projectGrid = section?.querySelector(".project-grid");
+    const scene = section?.querySelector<HTMLElement>(".work-desk-scene");
     const nextSection = section?.nextElementSibling;
-    if (!section || !projectGrid || !nextSection) return;
+    if (!section || !projectGrid || !scene || !nextSection) return;
 
     let cancelled = false;
     let context: { revert: () => void } | undefined;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateFixedRight = () => {
+      const sectionStyle = window.getComputedStyle(section);
+      const contentRight = section.getBoundingClientRect().right - Number.parseFloat(sectionStyle.paddingRight);
+      const fixedRight = window.innerWidth - contentRight;
+      scene.style.setProperty("--work-desk-fixed-right", `${fixedRight}px`);
+    };
 
     [WORK_DESK_EMPTY_SOURCE, ...WORK_DESK_ENTRANCE_SOURCES, ...WORK_DESK_TYPING_SOURCES].forEach((source) => {
       const image = new window.Image();
@@ -90,11 +99,19 @@ export function WorkDeskScene() {
           endTrigger: nextSection,
           end: "top bottom",
           onToggle: (self) => {
+            setIsPinned(self.isActive);
+            setIsReleased(!self.isActive && self.progress === 1);
+            if (self.isActive) updateFixedRight();
             if (self.isActive && motionPreference.matches) {
               setPoseSource(WORK_DESK_TYPING_SOURCES[WORK_DESK_TYPING_SOURCES.length - 1]);
               if (emptyImageRef.current) emptyImageRef.current.style.opacity = "0";
               if (poseImageRef.current) poseImageRef.current.style.opacity = "1";
             }
+          },
+          onRefresh: (self) => {
+            setIsPinned(self.isActive);
+            setIsReleased(!self.isActive && self.progress === 1);
+            if (self.isActive) updateFixedRight();
           },
           onUpdate: (self) => {
             if (motionPreference.matches) {
@@ -128,13 +145,17 @@ export function WorkDeskScene() {
     return () => {
       cancelled = true;
       context?.revert();
+      scene.style.removeProperty("--work-desk-fixed-right");
     };
   }, [isReady]);
 
   if (!isReady) return null;
 
   return (
-    <div className={`work-desk-scene${isVisible ? " is-visible" : ""}`} aria-hidden="true">
+    <div
+      className={`work-desk-scene${isVisible ? " is-visible" : ""}${isPinned ? " is-pinned" : ""}${isReleased ? " is-released" : ""}`}
+      aria-hidden="true"
+    >
       <Image
         className="work-desk-empty"
         src={WORK_DESK_EMPTY_SOURCE}
