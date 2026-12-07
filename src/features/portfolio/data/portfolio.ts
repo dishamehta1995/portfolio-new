@@ -6,11 +6,10 @@ export const projects: Project[] = [
     category: "PLATFORM ENGINEERING · MICROSOFT",
     title: "Modernizing the TAC engineering platform",
     summary:
-      "Strengthening the shared foundations behind Teams Admin Center so multiple engineering teams can build, maintain and release with greater consistency.",
+      "Driving platform modernization for Microsoft Teams Admin Center, an enterprise administration suite serving millions of tenant organizations, while strengthening the foundations shared by partner engineering teams.",
     outcomes: [
-      "Driving platform modernization across architecture, shared libraries, CI/CD and the design system",
-      "Defining migration roadmaps, dependency planning and adoption across partner teams",
-      "Improving UI quality through component standardization and design-library upgrades",
+      "Lead platform engineering across architecture, CI/CD, shared libraries and the design system; define modernization roadmaps, dependency governance and cross-team adoption",
+      "Improved UX/Craft quality scores by 35% in Manage Teams and 7% in Settings & Policies through component standardization and design-library upgrades",
     ],
     tags: ["Platform Architecture", "Fluent UI", "CI/CD", "Design Systems"],
     tone: "rose",
@@ -20,11 +19,11 @@ export const projects: Project[] = [
     category: "AI ENGINEERING · MICROSOFT",
     title: "Bringing AI into the engineering lifecycle",
     summary:
-      "Designing agentic workflows that support product discovery, software development, test creation and pull-request review.",
+      "Building AI-powered workflows across test engineering, product discovery and code review to reduce repetitive work and connect product intent with implementation.",
     outcomes: [
-      "Built Playwright Planner, Generator and Healer agents for test planning, generation and failure analysis",
+      "Architected Playwright Planner, Generator and Healer agents for test planning, generation, failure analysis and self-healing",
       "Reduced manual test-authoring effort from 30–40% to 5–10% of feature development cycles",
-      "Developed a PM persona for a PM–Design–Developer workflow and an AI-powered PR review agent",
+      "Built a PM persona for a multi-agent PM–Design–Developer workflow, with structured product discovery, PRD generation and repository-grounded RAG; deployed an AI PR review agent across the TAC monorepo",
     ],
     tags: ["AI Agents", "Playwright", "RAG", "Developer Productivity"],
     tone: "sand",
@@ -34,11 +33,11 @@ export const projects: Project[] = [
     category: "QUALITY ENGINEERING · MICROSOFT",
     title: "Engineering a change-aware quality platform",
     summary:
-      "Making end-to-end validation more targeted and enforceable across the Teams Admin Center monorepo.",
+      "Making end-to-end validation more targeted, measurable and enforceable across the Teams Admin Center monorepo.",
     outcomes: [
-      "Consolidated 11 team-owned configurations into centralized test routing",
-      "Reduced PR pipeline jobs by 50% — from 20 to 10 — while expanding validation coverage",
-      "Introduced blocking quality gates and V8/Istanbul reporting, increasing E2E code coverage by 15%",
+      "Consolidated 11 team-owned configurations into centralized, change-aware Playwright test routing",
+      "Reduced PR pipeline jobs by 50% — from 20 to 10 — while expanding validation checks",
+      "Rolled out blocking quality gates and V8/Istanbul coverage reporting, increasing E2E code coverage by 15%",
     ],
     tags: ["Playwright", "CI/CD", "Coverage", "Quality Gates"],
     tone: "lavender",
@@ -48,13 +47,12 @@ export const projects: Project[] = [
     category: "CONFIG-DRIVEN COMMERCE · TARGET",
     title: "Making commerce experiences configurable",
     summary:
-      "Building more flexible customer-facing experiences through configuration-driven UI and resilient integration patterns across Registry and Lists.",
+      "Enabling more flexible, cross-platform Registry and Lists experiences through configuration-driven UI and resilient integration patterns.",
     outcomes: [
-      "Led CDUI initiatives using dynamic data contracts and feature-flagged integrations",
-      "Helped reduce engineering dependency for cross-platform, business-led experience launches",
-      "Contributed to sponsored-content architecture supporting Target's monetization initiatives",
+      "Led Config-Driven UI (CDUI) initiatives across web and mobile, using dynamic data contracts to support faster business-led launches with less engineering dependency",
+      "Designed resilient, feature-flagged integrations that replaced legacy ad-server calls and supported growth in sponsored-content ad-revenue yield",
     ],
-    tags: ["Config-Driven UI", "Kotlin", "Web & Mobile", "Architecture"],
+    tags: ["Config-Driven UI", "Kotlin", "Web & Mobile", "Monetization"],
     tone: "mint",
   },
   {
@@ -62,11 +60,11 @@ export const projects: Project[] = [
     category: "FRONTEND ARCHITECTURE · TARGET",
     title: "Building reusable commerce foundations",
     summary:
-      "Creating frontend architecture that makes new customer journeys easier to launch and maintain across Target's commerce platforms.",
+      "Creating frontend foundations that make new customer journeys easier to launch and maintain across Target's commerce platforms.",
     outcomes: [
-      "Architected the Lists microsite, including its foundations, design system, build pipelines and CI/CD",
-      "Designed Next.js and TypeScript dynamic routing for Registry, enabling new types to launch in 1–2 weeks",
-      "Led College List Assist, integrating college-specific checklist data for the Back to College experience",
+      "Architected and led end-to-end development of the Lists microsite, establishing its architecture, design system, build pipelines and CI/CD",
+      "Designed a Next.js and TypeScript dynamic-routing framework for Registry, enabling new types to launch in 1–2 weeks through configuration-driven pages and streamlined API contracts",
+      "Led College List Assist for Back to College, integrating college-specific checklist data through APIs",
     ],
     tags: ["Next.js", "TypeScript", "API Contracts", "Microsites"],
     tone: "rose",
@@ -76,11 +74,11 @@ export const projects: Project[] = [
     category: "PERFORMANCE & OBSERVABILITY · TARGET",
     title: "Making frontend performance measurable",
     summary:
-      "Improving the speed and observability of customer-facing experiences through performance engineering and frontend instrumentation.",
+      "Improving customer-facing experience speed and visibility through performance engineering, rendering optimization and frontend instrumentation.",
     outcomes: [
-      "Reduced JavaScript bundle size by 86% and first-load payload by 79%",
+      "Reduced JavaScript bundle size by 86% and first-load JavaScript payload by 79% through bundle analysis, tree-shaking, lazy loading and code splitting",
       "Cut Post Purchase load times by up to 8 seconds and improved rendering performance by approximately 19%",
-      "Led OpenTelemetry instrumentation across critical top-of-funnel and Deals flows",
+      "Led OpenTelemetry instrumentation across critical top-of-funnel and Deals flows for granular tracing and performance monitoring",
     ],
     tags: ["Performance", "Core Web Vitals", "OpenTelemetry", "Monitoring"],
     tone: "sand",
