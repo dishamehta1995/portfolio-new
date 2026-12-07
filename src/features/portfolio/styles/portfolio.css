@@ -229,6 +229,63 @@
   gap: var(--space-4);
 }
 
+.work-section {
+  --work-desk-space: clamp(112px, 11.24vw, 156px);
+  padding-bottom: 0;
+}
+
+.work-section::after {
+  display: block;
+  height: calc(clamp(76px, 10vw, 138px) + var(--work-desk-space));
+  content: "";
+}
+
+.work-desk-scene {
+  position: sticky;
+  z-index: 8;
+  top: 100svh;
+  width: clamp(180px, 18vw, 250px);
+  height: 0;
+  margin-left: auto;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 260ms ease, transform 260ms ease, visibility 260ms;
+}
+
+.work-desk-scene.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.work-desk-empty,
+.work-desk-pose {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work-desk-spacer {
+  height: var(--work-desk-space);
+}
+
+.work-desk-empty {
+  opacity: 1;
+}
+
+.work-desk-pose {
+  opacity: 0;
+}
+
+.work-section .project-grid {
+  margin-top: calc(-1 * var(--work-desk-space));
+}
+
 .project-card {
   min-height: 380px;
   display: flex;
@@ -675,6 +732,14 @@
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .work-desk-scene {
+    width: min(60vw, 190px);
+  }
+
+  .work-section {
+    --work-desk-space: 112px;
   }
 
   .project-card {

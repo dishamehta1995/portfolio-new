@@ -33,6 +33,8 @@ Avatar pose assets are in `public/avatars/disha/`. The first visible pose is pri
 
 The career journey maps optimized transparent WebP poses from Slices 61–68 to scroll progress, advancing every 2% during both the entrance and pinned timeline; it resets to Slice 61 at the completed-scroll endpoint. Scrolling backward mirrors the avatar while keeping its gait moving forward. When scrolling pauses, it switches to the Slice 69 idle pose and resumes from the last walking frame. Frames load as the section approaches the viewport. The original PNG poses remain available in `public/avatars/disha/journey/`.
 
+The Work section desk scene is a compact, bottom-sticky viewport element visually aligned to the project cards' top edge without adding space above them. It remains an empty desk until that edge reaches the viewport bottom, then scroll drives the sit-and-work sequence until the next section's top border reaches the viewport bottom. Optimized transparent WebP poses preload as the section approaches, while reduced-motion users see a static working pose.
+
 The laptop exit sprite is expected at `public/avatars/disha/laptop-exit-sequence.webp`.
 
 ## Scripts

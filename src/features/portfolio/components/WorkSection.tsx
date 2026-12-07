@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/Badge";
 import { Section } from "@/components/ui/Section";
 import { projects } from "../data/portfolio";
+import { WorkDeskScene } from "./WorkDeskScene";
 
 export function WorkSection() {
   return (
@@ -14,6 +15,8 @@ export function WorkSection() {
           customer-facing commerce platforms.
         </p>
       </div>
+      <WorkDeskScene />
+      <div className="work-desk-spacer" aria-hidden="true" />
       <div className="project-grid">
         {projects.map((project) => (
           <article className={`project-card ${project.tone}`} key={project.number}>
