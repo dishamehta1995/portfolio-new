@@ -15,7 +15,6 @@ export function EngineeringSection() {
             <span className="capability-number">0{index + 1}</span>
             <h3>{item.title}</h3>
             <p>{item.detail}</p>
-            <span className="capability-arrow">↗</span>
           </div>
         ))}
       </div>
