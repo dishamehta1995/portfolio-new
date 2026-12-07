@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     number: "01",
     category: "PLATFORM ENGINEERING · MICROSOFT",
-    title: "Modernizing the TAC engineering platform",
+    title: "Modernizing the Teams Admin Center platform",
     summary:
       "Driving platform modernization for Microsoft Teams Admin Center, an enterprise administration suite serving millions of tenant organizations, while strengthening the foundations shared by partner engineering teams.",
     outcomes: [
