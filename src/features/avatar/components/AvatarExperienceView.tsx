@@ -6,6 +6,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { ASSET_LABELS, AVATAR_ASSETS, WAVE_PRELOAD_ASSETS, type AvatarState } from "../lib/avatar-assets";
 
 const AVATAR_STATES = Object.keys(AVATAR_ASSETS) as AvatarState[];
+const IS_DEVELOPMENT = process.env.NODE_ENV === "development";
 
 interface AvatarExperienceViewProps {
   mode: "intro" | "interactive";
@@ -38,9 +39,11 @@ export function AvatarExperienceView({
         <span className="avatar-live">
           <i /> {mode === "intro" ? "SAYING HELLO" : "HERE WITH YOU"}
         </span>
-        <Button className="quiet-button" onClick={onToggleDebug} size="small" variant="quiet">
-          {debug ? "Hide controls −" : "Preview states +"}
-        </Button>
+        {IS_DEVELOPMENT && (
+          <Button className="quiet-button" onClick={onToggleDebug} size="small" variant="quiet">
+            {debug ? "Hide controls −" : "Preview states +"}
+          </Button>
+        )}
       </div>
 
       <div
@@ -88,14 +91,16 @@ export function AvatarExperienceView({
         </div>
       )}
 
-      <div className="avatar-controls">
-        <span className="state-label">{ASSET_LABELS[activeState]}</span>
-        <Button className="replay-button" onClick={onReplay} aria-label="Replay greeting" size="small" variant="quiet">
-          ↻ Replay hello
-        </Button>
-      </div>
+      {IS_DEVELOPMENT && (
+        <div className="avatar-controls">
+          <span className="state-label">{ASSET_LABELS[activeState]}</span>
+          <Button className="replay-button" onClick={onReplay} aria-label="Replay greeting" size="small" variant="quiet">
+            ↻ Replay hello
+          </Button>
+        </div>
+      )}
 
-      {debug && (
+      {IS_DEVELOPMENT && debug && (
         <div className="debug-panel">
           <div className="debug-heading">
             <span>STATE PLAYGROUND</span>
