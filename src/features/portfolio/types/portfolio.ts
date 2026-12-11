@@ -6,6 +6,7 @@ export interface Project {
   outcomes: string[];
   tags: string[];
   tone: "rose" | "sand" | "lavender" | "mint";
+  href?: string;
 }
 
 export interface Capability {
