@@ -8,8 +8,9 @@ export const HERO_GAZE_SPRITES = [
 export const HERO_NEUTRAL_IMAGE = "/avatars/disha/Hero/hero-neutral-approved.png";
 export const HERO_NEUTRAL_BLINK_SPRITE = "/avatars/disha/Hero/hero-neutral-blink.png";
 export const HERO_NEUTRAL_FRAME = 17;
-export const HERO_GAZE_STEP_MS = 90;
-export const HERO_GAZE_BLEND_MS = 80;
+export const HERO_GAZE_STEP_MS = 120;
+export const HERO_GAZE_BLEND_MS = 110;
+export const HERO_GAZE_FOLLOW_MS = 85;
 
 const ROW_LABELS = ["up", "slightly up", "level", "slightly down", "down"];
 const COLUMN_LABELS = ["far left", "left", "slightly left", "center", "slightly right", "right", "far right"];

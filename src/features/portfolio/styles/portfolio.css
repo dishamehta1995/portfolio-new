@@ -105,13 +105,24 @@
 .portfolio-hero-visual {
   width: 100%;
   min-width: 0;
+  align-self: end;
+  transform: translateY(48px);
 }
 
 .portfolio-hero-visual .avatar-demo {
   width: min(100%, 560px);
 }
 
+.portfolio-hero-visual .avatar-image-wrap {
+  /* Crop the strips' 31px transparent bottom margin at the hero boundary. */
+  transform: translateY(3.875%);
+}
+
 @media (min-width: 801px) {
+  .portfolio-hero-scene .portfolio-hero {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
   .portfolio-hero-visual .avatar-demo {
     width: min(100%, 560px, 70svh);
   }
@@ -709,6 +720,7 @@
   .portfolio-hero-visual {
     max-width: 460px;
     margin-inline: auto;
+    transform: translateY(72px);
   }
 
   .portfolio-hero-scene {

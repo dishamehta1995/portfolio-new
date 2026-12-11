@@ -27,14 +27,14 @@ function GazeSprite({ frame }: { frame: number }) {
     <div className="avatar-gaze-sprite" aria-hidden="true">
       {transition.from !== transition.to && (
         <div
-          key={`out-${transition.from}-${transition.to}`}
+          key={transition.from}
           className="avatar-gaze-pose avatar-gaze-pose-out"
           data-frame={transition.from}
           style={poseStyle(transition.from)}
         />
       )}
       <div
-        key={`in-${transition.to}`}
+        key={transition.to}
         className={transition.from === transition.to ? "avatar-gaze-pose" : "avatar-gaze-pose avatar-gaze-pose-in"}
         data-frame={transition.to}
         style={poseStyle(transition.to)}
