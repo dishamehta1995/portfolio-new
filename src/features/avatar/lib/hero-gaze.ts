@@ -1,4 +1,10 @@
-export const HERO_GAZE_SPRITE = "/avatars/disha/Hero/hero-gaze-approved.png";
+export const HERO_GAZE_SPRITES = [
+  "/avatars/disha/Hero/Slice 1.png",
+  "/avatars/disha/Hero/Slice 2.png",
+  "/avatars/disha/Hero/Slice 3.png",
+  "/avatars/disha/Hero/Slice 4.png",
+  "/avatars/disha/Hero/Slice 5.png",
+] as const;
 export const HERO_NEUTRAL_IMAGE = "/avatars/disha/Hero/hero-neutral-approved.png";
 export const HERO_NEUTRAL_BLINK_SPRITE = "/avatars/disha/Hero/hero-neutral-blink.png";
 export const HERO_NEUTRAL_FRAME = 17;

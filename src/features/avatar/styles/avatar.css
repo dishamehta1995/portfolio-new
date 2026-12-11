@@ -84,7 +84,7 @@
 .avatar-gaze-pose {
   position: absolute;
   inset: 0;
-  background-size: 700% 500%;
+  background-size: 700% 100%;
   background-repeat: no-repeat;
   /* Add the weighted alpha values instead of dimming overlapping silhouettes. */
   mix-blend-mode: plus-lighter;

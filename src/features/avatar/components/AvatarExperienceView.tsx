@@ -4,15 +4,15 @@ import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { HERO_GAZE_BLEND_MS, HERO_GAZE_SPRITE, HERO_NEUTRAL_BLINK_SPRITE, HERO_NEUTRAL_FRAME, HERO_NEUTRAL_IMAGE, heroGazeLabel } from "../lib/hero-gaze";
+import { HERO_GAZE_BLEND_MS, HERO_GAZE_SPRITES, HERO_NEUTRAL_BLINK_SPRITE, HERO_NEUTRAL_FRAME, HERO_NEUTRAL_IMAGE, heroGazeLabel } from "../lib/hero-gaze";
 import type { NeutralBlinkPhase } from "../hooks/use-neutral-blink";
 
 const IS_DEVELOPMENT = process.env.NODE_ENV === "development";
 
 function poseStyle(frame: number) {
   return {
-    backgroundImage: `url("${HERO_GAZE_SPRITE}")`,
-    backgroundPosition: `${(frame % 7) * 100 / 6}% ${Math.floor(frame / 7) * 25}%`,
+    backgroundImage: `url("${HERO_GAZE_SPRITES[Math.floor(frame / 7)]}")`,
+    backgroundPosition: `${(frame % 7) * 100 / 6}% 0%`,
     animationDuration: `${HERO_GAZE_BLEND_MS}ms`,
   };
 }
@@ -56,8 +56,8 @@ interface AvatarExperienceViewProps {
   blinkPhase: NeutralBlinkPhase;
   onBlinkLoad: () => void;
   onBlinkError: () => void;
-  onSpriteLoad: () => void;
-  onSpriteError: () => void;
+  onSpriteLoad: (source: string) => void;
+  onSpriteError: (source: string) => void;
   onToggleDebug: () => void;
   onCloseDebug: () => void;
   onSelectFrame: (frame: number) => void;
@@ -91,19 +91,20 @@ export function AvatarExperienceView({
             className="avatar-image"
             style={{ visibility: showSprite ? "hidden" : "visible" }}
           />
-          {loadSprite && (
+          {loadSprite && HERO_GAZE_SPRITES.map((source) => (
             <Image
-              src={HERO_GAZE_SPRITE}
+              key={source}
+              src={source}
               alt=""
-              width={3584}
-              height={2880}
+              width={4995}
+              height={800}
               unoptimized
               loading="eager"
-              onLoad={onSpriteLoad}
-              onError={onSpriteError}
+              onLoad={() => onSpriteLoad(source)}
+              onError={() => onSpriteError(source)}
               className="avatar-gaze-source"
             />
-          )}
+          ))}
           {showSprite && <GazeSprite frame={activeFrame} />}
           {loadBlink && (
             <Image

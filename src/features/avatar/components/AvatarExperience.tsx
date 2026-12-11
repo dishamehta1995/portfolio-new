@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HERO_NEUTRAL_FRAME } from "../lib/hero-gaze";
+import { HERO_GAZE_SPRITES, HERO_NEUTRAL_FRAME } from "../lib/hero-gaze";
 import { useCursorGaze } from "../hooks/use-cursor-gaze";
 import { useReducedMotion } from "../hooks/use-reduced-motion";
 import { useNeutralBlink } from "../hooks/use-neutral-blink";
@@ -12,11 +12,12 @@ export function AvatarExperience() {
   const [debug, setDebug] = useState(false);
   const [manualFrame, setManualFrame] = useState(HERO_NEUTRAL_FRAME);
   const [finePointer, setFinePointer] = useState(false);
-  const [spriteReady, setSpriteReady] = useState(false);
+  const [loadedSprites, setLoadedSprites] = useState<string[]>([]);
   const [spriteError, setSpriteError] = useState(false);
   const [blinkReady, setBlinkReady] = useState(false);
   const [blinkError, setBlinkError] = useState(false);
   const reducedMotion = useReducedMotion();
+  const spriteReady = HERO_GAZE_SPRITES.every((source) => loadedSprites.includes(source));
   useEffect(() => {
     const query = window.matchMedia("(hover: hover) and (pointer: fine)");
     const update = () => setFinePointer(query.matches);
@@ -49,9 +50,11 @@ export function AvatarExperience() {
         console.error("Could not load the neutral blink sprite.");
         setBlinkError(true);
       }}
-      onSpriteLoad={() => setSpriteReady(true)}
-      onSpriteError={() => {
-        console.error("Could not load the hero gaze sprite.");
+      onSpriteLoad={(source) => setLoadedSprites((loaded) => (
+        loaded.includes(source) ? loaded : [...loaded, source]
+      ))}
+      onSpriteError={(source) => {
+        console.error("Could not load the hero gaze sprite.", source);
         setSpriteError(true);
       }}
       onToggleDebug={() => setDebug((value) => !value)}
