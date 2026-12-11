@@ -4,7 +4,7 @@ import { capabilities } from "../data/portfolio";
 export function EngineeringSection() {
   return (
     <Section className="section engineering-section" id="engineering">
-      <div className="section-kicker"><span>03</span><span>HOW I THINK ABOUT ENGINEERING</span></div>
+      <div className="section-kicker"><span>04</span><span>HOW I THINK ABOUT ENGINEERING</span></div>
       <div className="section-heading-row">
         <h2>Beyond the<br /><em>interface.</em></h2>
         <p>I care about the quality of the system around the feature: how it’s built, tested, observed, documented and evolved.</p>

@@ -6,7 +6,7 @@ import { WorkDeskScene } from "./WorkDeskScene";
 export function WorkSection() {
   return (
     <Section className="section work-section" id="work">
-      <div className="section-kicker"><span>02</span><span>SELECTED WORK</span></div>
+      <div className="section-kicker"><span>03</span><span>SELECTED WORK</span></div>
       <div className="section-heading-row">
         <h2>Work with<br /><em>real impact.</em></h2>
         <p>
@@ -35,11 +35,6 @@ export function WorkSection() {
           </article>
         ))}
       </div>
-      <p className="section-footnote">
-        A mix of professional initiatives at Microsoft and Target, and independently
-        built products. Detailed case studies will explore the problems, architecture
-        decisions, implementation and impact behind each project.
-      </p>
     </Section>
   );
 }

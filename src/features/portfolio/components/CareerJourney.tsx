@@ -117,7 +117,10 @@ export function CareerJourney() {
   const [isSpriteLoaded, setIsSpriteLoaded] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [contentFitsViewport, setContentFitsViewport] = useState(false);
+  const [pinTop, setPinTop] = useState(0);
   const [isScrollingBackward, setIsScrollingBackward] = useState(false);
+  const canPin = !reducedMotion && contentFitsViewport;
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -127,6 +130,42 @@ export function CareerJourney() {
     motion.addEventListener("change", update);
     desktop.addEventListener("change", update);
     return () => { motion.removeEventListener("change", update); desktop.removeEventListener("change", update); };
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const kicker = section?.querySelector<HTMLElement>(".section-kicker");
+    const heading = section?.querySelector<HTMLElement>(".career-journey-heading");
+    const stage = section?.querySelector<HTMLElement>(".career-journey-stage");
+    const footer = section?.querySelector<HTMLElement>(".career-journey-footer");
+    if (!section || !kicker || !heading || !stage || !footer) return;
+    const cards = Array.from(stage.querySelectorAll<HTMLElement>(".career-stop"));
+
+    const update = () => {
+      const sectionStyle = getComputedStyle(section);
+      const footerHeight = Number.parseFloat(getComputedStyle(footer).marginTop)
+        + footer.getBoundingClientRect().height
+        + Number.parseFloat(sectionStyle.paddingBottom)
+        + Number.parseFloat(sectionStyle.borderBottomWidth);
+      const sectionHeight = heading.getBoundingClientRect().bottom - section.getBoundingClientRect().top
+        + Number.parseFloat(getComputedStyle(heading).marginBottom)
+        + stage.getBoundingClientRect().height
+        + footerHeight;
+      const viewportHeight = document.documentElement.clientHeight;
+      const bottomGap = Math.min(48, viewportHeight * 0.06);
+      const contentHeight = Math.max(...cards.map((card) => card.getBoundingClientRect().height)) + footerHeight;
+      setContentFitsViewport(Math.ceil(contentHeight + bottomGap) <= viewportHeight);
+      // Let the heading scroll above the viewport instead of cutting off the role content.
+      setPinTop(Math.min(0, viewportHeight - Math.ceil(sectionHeight + bottomGap)));
+    };
+    const observer = new ResizeObserver(update);
+    [section, kicker, heading, stage, footer].forEach((element) => observer.observe(element));
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   useEffect(() => {
@@ -157,7 +196,7 @@ export function CareerJourney() {
   }, []);
 
   useEffect(() => {
-    if (isDesktop) return;
+    if (canPin) return;
     const section = sectionRef.current;
     if (!section) return;
 
@@ -179,11 +218,12 @@ export function CareerJourney() {
     );
     section.querySelectorAll(".career-mobile-stop").forEach((stop) => observer.observe(stop));
     return () => observer.disconnect();
-  }, [isDesktop, reducedMotion]);
+  }, [canPin, reducedMotion]);
 
   useEffect(() => {
-    if (!isDesktop || reducedMotion) return;
+    if (!canPin) return;
     let context: { revert: () => void } | undefined;
+    let refreshScrollTriggers: (() => void) | undefined;
     let cancelled = false;
     let scrollStopTimer: ReturnType<typeof setTimeout> | undefined;
     const markAsScrolling = () => {
@@ -197,6 +237,7 @@ export function CareerJourney() {
       const { ScrollTrigger } = await import("gsap/ScrollTrigger");
       if (cancelled || !sectionRef.current || !trackRef.current) return;
       gsap.registerPlugin(ScrollTrigger);
+      refreshScrollTriggers = () => ScrollTrigger.refresh();
       context = gsap.context(() => {
         const track = trackRef.current!;
         const viewport = track.parentElement;
@@ -213,7 +254,7 @@ export function CareerJourney() {
         const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
         const pinTrigger = ScrollTrigger.create({
           trigger: sectionRef.current,
-          start: "top top",
+          start: `top ${pinTop}px`,
           end: () => "+=" + getDistance(),
           pin: true,
           invalidateOnRefresh: true,
@@ -263,6 +304,13 @@ export function CareerJourney() {
             start: () => pinTrigger.start,
             end: () => pinTrigger.end,
             scrub: 0.15,
+            snap: isDesktop ? undefined : {
+              snapTo: 1 / (CAREER.length - 1),
+              directional: false,
+              inertia: false,
+              delay: 0.15,
+              duration: { min: 0.1, max: 0.3 },
+            },
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               markAsScrolling();
@@ -329,20 +377,21 @@ export function CareerJourney() {
       cancelled = true;
       if (scrollStopTimer) clearTimeout(scrollStopTimer);
       context?.revert();
+      refreshScrollTriggers?.();
     };
-  }, [isDesktop, reducedMotion]);
+  }, [canPin, pinTop, isDesktop]);
 
   const active = CAREER[activeIndex];
 
   return (
-    <section className={`career-journey ${isDesktop && !reducedMotion ? "career-journey-pinned" : "career-journey-static"}`} ref={sectionRef} aria-labelledby="career-journey-title">
+    <section className={`career-journey ${canPin ? "career-journey-pinned" : "career-journey-static"}`} ref={sectionRef} aria-labelledby="career-journey-title">
+      <div className="section-kicker"><span>02</span><span>THE PATH SO FAR</span></div>
       <div className="career-journey-heading">
-        <p className="eyebrow">THE PATH SO FAR</p>
         <h3 id="career-journey-title">A journey through <em>engineering.</em></h3>
         <p className="career-journey-intro">From building interfaces to shaping the platforms and systems behind them. Every step added a new layer to how I think about engineering.</p>
       </div>
 
-      <div className="career-journey-stage">
+      <div className="career-journey-stage" aria-hidden={!canPin}>
         <div className="career-journey-viewport">
           <div className="career-journey-track" ref={trackRef}>
             <div className="career-track-line" aria-hidden="true" />
@@ -360,7 +409,7 @@ export function CareerJourney() {
             ))}
           </div>
         </div>
-        {isDesktop && !reducedMotion && (
+        {canPin && (
           <div className="career-avatar-viewport" ref={walkerViewportRef} aria-hidden="true">
             <div className="career-avatar-walker" ref={walkerRef}>
               <CareerSprite

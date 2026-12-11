@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Section";
 export function ContactSection() {
   return (
     <Section className="contact-section" id="contact">
-      <div className="section-kicker"><span>06</span><span>HAVE SOMETHING INTERESTING IN MIND?</span></div>
+      <div className="section-kicker"><span>07</span><span>HAVE SOMETHING INTERESTING IN MIND?</span></div>
       <div className="contact-content">
         <p className="eyebrow"><span className="status-dot" /> OPEN TO GOOD CONVERSATIONS</p>
         <h2>Let’s make<br />something <em>meaningful.</em></h2>

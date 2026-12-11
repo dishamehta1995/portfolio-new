@@ -5,7 +5,7 @@ import { experiments } from "../data/portfolio";
 export function AiLabSection() {
   return (
     <Section className="section ai-section" id="ai-lab">
-      <div className="section-kicker"><span>04</span><span>LEARNING IN PUBLIC</span></div>
+      <div className="section-kicker"><span>05</span><span>LEARNING IN PUBLIC</span></div>
       <div className="ai-heading">
         <div><p className="eyebrow"><span className="status-dot" /> A WORK IN PROGRESS</p><h2>The AI<br /><em>engineering lab.</em></h2></div>
         <p>I’m learning how modern language models work by studying the fundamentals, building small experiments and documenting what I discover along the way.</p>
