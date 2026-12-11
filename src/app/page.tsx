@@ -7,6 +7,7 @@ import {
   ContactSection,
   EngineeringSection,
   PortfolioHero,
+  ScrollTextMotion,
   WorkSection,
   WritingSection,
 } from "@/features/portfolio";
@@ -14,6 +15,7 @@ import {
 export default function Home() {
   return (
     <Container as="main" className="page-shell" id="top">
+      <ScrollTextMotion />
       <PortfolioHero visual={<AvatarExperience />} />
       <AboutSection />
       <WorkSection />
