@@ -481,10 +481,6 @@
   line-height: 1.5;
 }
 
-.ai-section {
-  background: color-mix(in srgb, var(--color-surface) 70%, var(--color-background));
-}
-
 .ai-heading {
   display: flex;
   align-items: flex-end;
