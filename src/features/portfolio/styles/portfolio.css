@@ -107,6 +107,16 @@
   min-width: 0;
 }
 
+.portfolio-hero-visual .avatar-demo {
+  width: min(100%, 560px);
+}
+
+@media (min-width: 801px) {
+  .portfolio-hero-visual .avatar-demo {
+    width: min(100%, 560px, 70svh);
+  }
+}
+
 .section {
   padding: clamp(76px, 10vw, 138px) 3.5%;
   border-top: var(--border-width-thin) solid var(--color-border);

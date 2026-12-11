@@ -1,56 +1,62 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import type { AvatarState } from "../lib/avatar-assets";
-import { useAvatarAssets } from "../hooks/use-avatar-assets";
-import { useAvatarIntroduction } from "../hooks/use-avatar-introduction";
+import { useEffect, useState } from "react";
+import { HERO_NEUTRAL_FRAME } from "../lib/hero-gaze";
 import { useCursorGaze } from "../hooks/use-cursor-gaze";
 import { useReducedMotion } from "../hooks/use-reduced-motion";
+import { useNeutralBlink } from "../hooks/use-neutral-blink";
 import { AvatarExperienceView } from "./AvatarExperienceView";
 import "../styles/avatar.css";
 
 export function AvatarExperience() {
-  const [mode, setMode] = useState<"intro" | "interactive">("intro");
   const [debug, setDebug] = useState(false);
-  const [introReplay, setIntroReplay] = useState(0);
+  const [manualFrame, setManualFrame] = useState(HERO_NEUTRAL_FRAME);
+  const [finePointer, setFinePointer] = useState(false);
+  const [spriteReady, setSpriteReady] = useState(false);
+  const [spriteError, setSpriteError] = useState(false);
+  const [blinkReady, setBlinkReady] = useState(false);
+  const [blinkError, setBlinkError] = useState(false);
   const reducedMotion = useReducedMotion();
-  const { preloadWaveAssets, waveAssetsSettled, onWaveAssetSettled } = useAvatarAssets(!reducedMotion);
-  const gazeEnabled = mode === "interactive" && !reducedMotion;
+  useEffect(() => {
+    const query = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setFinePointer(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const loadSprite = (finePointer && !reducedMotion) || debug;
+  const gazeEnabled = finePointer && !reducedMotion && spriteReady && !spriteError && !debug;
   const gaze = useCursorGaze(gazeEnabled);
-
-  const finishIntroduction = useCallback(() => setMode("interactive"), []);
-  const { manualState, selectState: selectManualState, reset } = useAvatarIntroduction({
-    mode,
-    reducedMotion,
-    assetsReady: waveAssetsSettled,
-    replayKey: introReplay,
-    onComplete: finishIntroduction,
-  });
-  const activeState = debug || mode === "intro" ? manualState : gaze;
-
-  const replay = () => {
-    reset();
-    setMode("intro");
-    setIntroReplay((count) => count + 1);
-  };
-
-  const selectState = (state: AvatarState) => {
-    selectManualState(state);
-    setDebug(true);
-  };
+  const loadBlink = finePointer && !reducedMotion && !debug && !spriteError;
+  const blinkPhase = useNeutralBlink(
+    gazeEnabled && gaze === HERO_NEUTRAL_FRAME && blinkReady && !blinkError,
+  );
 
   return (
     <AvatarExperienceView
-      mode={mode}
       debug={debug}
-      activeState={activeState}
+      activeFrame={debug ? manualFrame : gaze}
       gazeEnabled={gazeEnabled}
-      preloadWaveAssets={preloadWaveAssets}
-      onWaveAssetSettled={onWaveAssetSettled}
-      onToggleDebug={() => setDebug((isDebugging) => !isDebugging)}
-      onReplay={replay}
+      loadSprite={loadSprite}
+      spriteReady={spriteReady}
+      spriteError={spriteError}
+      loadBlink={loadBlink}
+      blinkReady={blinkReady}
+      blinkError={blinkError}
+      blinkPhase={blinkPhase}
+      onBlinkLoad={() => setBlinkReady(true)}
+      onBlinkError={() => {
+        console.error("Could not load the neutral blink sprite.");
+        setBlinkError(true);
+      }}
+      onSpriteLoad={() => setSpriteReady(true)}
+      onSpriteError={() => {
+        console.error("Could not load the hero gaze sprite.");
+        setSpriteError(true);
+      }}
+      onToggleDebug={() => setDebug((value) => !value)}
       onCloseDebug={() => setDebug(false)}
-      onSelectState={selectState}
+      onSelectFrame={setManualFrame}
     />
   );
 }

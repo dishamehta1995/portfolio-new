@@ -1,73 +1,73 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { getGazeState, isGazeStateChanged, type GazeState } from "../lib/gaze-mapper";
+import { useEffect, useState } from "react";
+import { getHeroGaze, HERO_GAZE_STEP_MS, HERO_NEUTRAL_FRAME, stepHeroGaze } from "../lib/hero-gaze";
 
 const REGION_ID = "hero-interaction-region";
 const AVATAR_ANCHOR_SELECTOR = ".avatar-image-wrap";
 
 export function useCursorGaze(enabled: boolean) {
-  const [gaze, setGaze] = useState<GazeState>("neutral");
-  const frameRef = useRef<number | null>(null);
-  const pointerRef = useRef<{ clientX: number; clientY: number } | null>(null);
-  const gazeRef = useRef<GazeState>("neutral");
+  const [gaze, setGaze] = useState(HERO_NEUTRAL_FRAME);
 
   useEffect(() => {
-    const commitGaze = (next: GazeState) => {
-      if (!isGazeStateChanged(gazeRef.current, next)) return;
-      gazeRef.current = next;
-      setGaze(next);
-    };
-
     if (!enabled) {
-      pointerRef.current = null;
-      commitGaze("neutral");
+      setGaze(HERO_NEUTRAL_FRAME);
       return;
     }
 
     const region = document.getElementById(REGION_ID);
     if (!region) return;
 
-    const processPointer = () => {
-      frameRef.current = null;
-      const pointer = pointerRef.current;
-      if (!pointer) return;
-
-      // Listen across the full hero, but calculate gaze from the avatar image center.
-      // The hero may be wider than the avatar and the avatar may sit off-center.
-      const anchor = region.querySelector<HTMLElement>(AVATAR_ANCHOR_SELECTOR);
-      const rect = anchor?.getBoundingClientRect();
-      if (!rect || !rect.width || !rect.height) {
-        commitGaze("neutral");
-        return;
+    let animation: number | null = null;
+    let pointer: { x: number; y: number } | null = null;
+    let current = HERO_NEUTRAL_FRAME;
+    let target = HERO_NEUTRAL_FRAME;
+    let lastStep = 0;
+    const processPointer = (time: number) => {
+      animation = null;
+      if (pointer) {
+        const rect = region.querySelector<HTMLElement>(AVATAR_ANCHOR_SELECTOR)?.getBoundingClientRect();
+        if (rect?.width && rect.height) {
+          // The registered neutral eyes sit above the geometric image center.
+          const x = (pointer.x - (rect.left + rect.width * 0.48)) / (rect.width * 0.8);
+          const y = (pointer.y - (rect.top + rect.height * 0.24)) / (rect.height * 0.5);
+          target = getHeroGaze(x, y, target);
+        }
       }
-
-      const x = (pointer.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-      const y = (pointer.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-      commitGaze(getGazeState(x, y));
+      if (time - lastStep >= HERO_GAZE_STEP_MS && current !== target) {
+        current = stepHeroGaze(current, target);
+        setGaze(current);
+        lastStep = time;
+      }
+      if (current !== target) animation = window.requestAnimationFrame(processPointer);
+    };
+    const schedule = () => {
+      if (animation === null) animation = window.requestAnimationFrame(processPointer);
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      pointerRef.current = { clientX: event.clientX, clientY: event.clientY };
-      if (frameRef.current !== null) return;
-      frameRef.current = window.requestAnimationFrame(processPointer);
+      if (event.pointerType === "touch") return;
+      pointer = { x: event.clientX, y: event.clientY };
+      schedule();
     };
-
     const onLeave = () => {
-      pointerRef.current = null;
-      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
-      frameRef.current = null;
-      commitGaze("neutral");
+      pointer = null;
+      target = HERO_NEUTRAL_FRAME;
+      schedule();
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    region.addEventListener("pointermove", onPointerMove, { passive: true });
     region.addEventListener("pointerleave", onLeave);
+    window.addEventListener("blur", onLeave);
+    window.addEventListener("scroll", onLeave, { passive: true });
+    window.addEventListener("resize", onLeave);
     return () => {
-      window.removeEventListener("pointermove", onPointerMove);
+      region.removeEventListener("pointermove", onPointerMove);
       region.removeEventListener("pointerleave", onLeave);
-      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
-      frameRef.current = null;
-      pointerRef.current = null;
+      window.removeEventListener("blur", onLeave);
+      window.removeEventListener("scroll", onLeave);
+      window.removeEventListener("resize", onLeave);
+      if (animation !== null) window.cancelAnimationFrame(animation);
     };
   }, [enabled]);
 

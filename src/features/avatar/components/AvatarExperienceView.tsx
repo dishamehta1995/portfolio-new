@@ -1,130 +1,162 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { ASSET_LABELS, AVATAR_ASSETS, WAVE_PRELOAD_ASSETS, type AvatarState } from "../lib/avatar-assets";
+import { HERO_GAZE_BLEND_MS, HERO_GAZE_SPRITE, HERO_NEUTRAL_BLINK_SPRITE, HERO_NEUTRAL_FRAME, HERO_NEUTRAL_IMAGE, heroGazeLabel } from "../lib/hero-gaze";
+import type { NeutralBlinkPhase } from "../hooks/use-neutral-blink";
 
-const AVATAR_STATES = Object.keys(AVATAR_ASSETS) as AvatarState[];
 const IS_DEVELOPMENT = process.env.NODE_ENV === "development";
 
+function poseStyle(frame: number) {
+  return {
+    backgroundImage: `url("${HERO_GAZE_SPRITE}")`,
+    backgroundPosition: `${(frame % 7) * 100 / 6}% ${Math.floor(frame / 7) * 25}%`,
+    animationDuration: `${HERO_GAZE_BLEND_MS}ms`,
+  };
+}
+
+function GazeSprite({ frame }: { frame: number }) {
+  const [transition, setTransition] = useState({ from: frame, to: frame });
+  if (transition.to !== frame) {
+    setTransition({ from: transition.to, to: frame });
+  }
+
+  return (
+    <div className="avatar-gaze-sprite" aria-hidden="true">
+      {transition.from !== transition.to && (
+        <div
+          key={`out-${transition.from}-${transition.to}`}
+          className="avatar-gaze-pose avatar-gaze-pose-out"
+          data-frame={transition.from}
+          style={poseStyle(transition.from)}
+        />
+      )}
+      <div
+        key={`in-${transition.to}`}
+        className={transition.from === transition.to ? "avatar-gaze-pose" : "avatar-gaze-pose avatar-gaze-pose-in"}
+        data-frame={transition.to}
+        style={poseStyle(transition.to)}
+      />
+    </div>
+  );
+}
+
 interface AvatarExperienceViewProps {
-  mode: "intro" | "interactive";
   debug: boolean;
-  activeState: AvatarState;
+  activeFrame: number;
   gazeEnabled: boolean;
-  preloadWaveAssets: boolean;
-  onWaveAssetSettled: (source: string, loaded: boolean) => void;
+  loadSprite: boolean;
+  spriteReady: boolean;
+  spriteError: boolean;
+  loadBlink: boolean;
+  blinkReady: boolean;
+  blinkError: boolean;
+  blinkPhase: NeutralBlinkPhase;
+  onBlinkLoad: () => void;
+  onBlinkError: () => void;
+  onSpriteLoad: () => void;
+  onSpriteError: () => void;
   onToggleDebug: () => void;
-  onReplay: () => void;
   onCloseDebug: () => void;
-  onSelectState: (state: AvatarState) => void;
+  onSelectFrame: (frame: number) => void;
 }
 
 export function AvatarExperienceView({
-  mode,
-  debug,
-  activeState,
-  gazeEnabled,
-  preloadWaveAssets,
-  onWaveAssetSettled,
-  onToggleDebug,
-  onReplay,
-  onCloseDebug,
-  onSelectState,
+  debug, activeFrame, gazeEnabled, loadSprite, spriteReady, spriteError,
+  loadBlink, blinkReady, blinkError, blinkPhase, onBlinkLoad, onBlinkError,
+  onSpriteLoad, onSpriteError, onToggleDebug, onCloseDebug, onSelectFrame,
 }: AvatarExperienceViewProps) {
+  const showSprite = loadSprite && spriteReady && !spriteError;
+
   return (
     <div className="avatar-demo">
-      <div className="avatar-topline">
-        <span className="avatar-live">
-          <i /> {mode === "intro" ? "SAYING HELLO" : "HERE WITH YOU"}
-        </span>
-        {IS_DEVELOPMENT && (
+      {IS_DEVELOPMENT && (
+        <div className="avatar-topline">
           <Button className="quiet-button" onClick={onToggleDebug} size="small" variant="quiet">
             {debug ? "Hide controls −" : "Preview states +"}
           </Button>
-        )}
-      </div>
-
-      <div
-        id="avatar-interaction-surface"
-        className="avatar-interaction-surface">
-        <div className="avatar-image-wrap" data-state={activeState}>
+        </div>
+      )}
+      <div id="avatar-interaction-surface" className="avatar-interaction-surface">
+        <div className="avatar-image-wrap" data-frame={activeFrame} role="img" aria-label="Disha seated with headphones behind her laptop">
           <Image
-            src={AVATAR_ASSETS[activeState]}
-            alt={"Disha avatar: " + ASSET_LABELS[activeState]}
+            src={HERO_NEUTRAL_IMAGE}
+            alt=""
             fill
-            priority={activeState === "idle"}
-            quality={85}
-            sizes="(max-width: 760px) min(92vw, 450px), 450px"
+            priority
+            unoptimized
+            sizes="(max-width: 800px) 90vw, 560px"
             className="avatar-image"
+            style={{ visibility: showSprite ? "hidden" : "visible" }}
           />
+          {loadSprite && (
+            <Image
+              src={HERO_GAZE_SPRITE}
+              alt=""
+              width={3584}
+              height={2880}
+              unoptimized
+              loading="eager"
+              onLoad={onSpriteLoad}
+              onError={onSpriteError}
+              className="avatar-gaze-source"
+            />
+          )}
+          {showSprite && <GazeSprite frame={activeFrame} />}
+          {loadBlink && (
+            <Image
+              src={HERO_NEUTRAL_BLINK_SPRITE}
+              alt=""
+              width={256}
+              height={48}
+              unoptimized
+              loading="eager"
+              onLoad={onBlinkLoad}
+              onError={onBlinkError}
+              className="avatar-blink-source"
+            />
+          )}
+          {showSprite && gazeEnabled && !debug && activeFrame === HERO_NEUTRAL_FRAME
+            && loadBlink && blinkReady && !blinkError && blinkPhase !== 0 && (
+            <div
+              className="avatar-neutral-blink"
+              data-phase={blinkPhase}
+              aria-hidden="true"
+              style={{
+                backgroundImage: `url("${HERO_NEUTRAL_BLINK_SPRITE}")`,
+                backgroundPosition: blinkPhase === 1 ? "0% 0%" : "100% 0%",
+              }}
+            />
+          )}
         </div>
-        <div className="avatar-hint" aria-live="polite">
-          {mode === "intro"
-            ? "A little hello…"
-            : gazeEnabled
-              ? "Move your cursor around me"
-              : "Motion reduced"}
+        <div className="avatar-hint">
+          {gazeEnabled ? "Move your cursor around me" : "Here with you"}
         </div>
+        {spriteError && <p className="avatar-load-error" role="status">Cursor animation could not load.</p>}
+        {blinkError && <p className="avatar-load-error" role="status">Blink animation could not load.</p>}
       </div>
-
-      {preloadWaveAssets && (
-        <div className="avatar-preload" aria-hidden="true">
-          {WAVE_PRELOAD_ASSETS.map((state) => {
-            const source = AVATAR_ASSETS[state];
-            return (
-              <Image
-                key={state}
-                src={source}
-                alt=""
-                width={713}
-                height={788}
-                quality={85}
-                loading="eager"
-                fetchPriority="low"
-                onLoad={() => onWaveAssetSettled(source, true)}
-                onError={() => onWaveAssetSettled(source, false)}
-              />
-            );
-          })}
-        </div>
-      )}
-
-      {IS_DEVELOPMENT && (
-        <div className="avatar-controls">
-          <span className="state-label">{ASSET_LABELS[activeState]}</span>
-          <Button className="replay-button" onClick={onReplay} aria-label="Replay greeting" size="small" variant="quiet">
-            ↻ Replay hello
-          </Button>
-        </div>
-      )}
-
       {IS_DEVELOPMENT && debug && (
         <div className="debug-panel">
           <div className="debug-heading">
             <span>STATE PLAYGROUND</span>
-            <IconButton label="Close state playground" onClick={onCloseDebug}>
-              ×
-            </IconButton>
+            <IconButton label="Close state playground" onClick={onCloseDebug}>×</IconButton>
           </div>
           <div className="debug-grid">
-            {AVATAR_STATES.map((state) => (
+            {Array.from({ length: 35 }, (_, frame) => (
               <Button
-                key={state}
-                className={activeState === state ? "debug-state active" : "debug-state"}
+                key={frame}
+                className={activeFrame === frame ? "debug-state active" : "debug-state"}
                 size="small"
-                onClick={() => onSelectState(state)}>
-                {ASSET_LABELS[state]}
+                onClick={() => onSelectFrame(frame)}>
+                {heroGazeLabel(frame)}
               </Button>
             ))}
           </div>
-          <p>Choose a supplied pose to preview it. Hide controls to return to cursor gaze.</p>
+          <p>Hide controls to return to cursor gaze.</p>
         </div>
       )}
-      <span className="avatar-sr-only" aria-live="polite">
-        Current avatar state: {ASSET_LABELS[activeState]}
-      </span>
     </div>
   );
 }
