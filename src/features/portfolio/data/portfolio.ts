@@ -83,6 +83,21 @@ export const projects: Project[] = [
     tags: ["Performance", "Core Web Vitals", "OpenTelemetry", "Monitoring"],
     tone: "sand",
   },
+  {
+    number: "07",
+    category: "PERSONAL PRODUCT · DESKTOP APP",
+    title: "Water Assistant",
+    summary:
+      "A quiet desktop companion that makes hydration reminders more engaging through an animated, customizable avatar.",
+    outcomes: [
+      "Built configurable reminders with active days and hours, snoozing, and tray or menu-bar controls",
+      "Added custom avatar support through user-uploaded sprite sheets, with preferences and avatar data stored locally",
+      "Prepared preview installers for macOS and Windows, with automated release checks and packaged-app smoke tests",
+    ],
+    tags: ["Electron", "React", "TypeScript", "Desktop App", "Animation"],
+    tone: "lavender",
+    href: "https://github.com/dishamehta1995/water-assistant",
+  },
 ];
 
 export const capabilities: Capability[] = [
