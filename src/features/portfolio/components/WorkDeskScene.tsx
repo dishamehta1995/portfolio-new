@@ -1,41 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { WORK_DESK_EMPTY_SOURCE, WORK_DESK_ENTRANCE_SOURCES, WORK_DESK_TYPING_SOURCES } from "../data/work-desk-assets";
-
-const EMPTY_HOLD_END = 0.02;
-const EMPTY_FADE_END = 0.04;
-const FRAME_SCROLL_STEP = 0.02;
-const ENTRANCE_START = EMPTY_HOLD_END;
-const ENTRANCE_END = ENTRANCE_START + FRAME_SCROLL_STEP * WORK_DESK_ENTRANCE_SOURCES.length;
-const TYPING_CYCLES = 5;
-
-function getPoseAtProgress(progress: number) {
-  if (progress < ENTRANCE_END) {
-    const entranceProgress = Math.max(0, (progress - ENTRANCE_START) / (ENTRANCE_END - ENTRANCE_START));
-    const index = Math.min(
-      WORK_DESK_ENTRANCE_SOURCES.length - 1,
-      Math.floor(entranceProgress * WORK_DESK_ENTRANCE_SOURCES.length),
-    );
-    return WORK_DESK_ENTRANCE_SOURCES[index];
-  }
-
-  const typingProgress = (progress - ENTRANCE_END) / (1 - ENTRANCE_END);
-  const index = Math.floor(typingProgress * TYPING_CYCLES * WORK_DESK_TYPING_SOURCES.length)
-    % WORK_DESK_TYPING_SOURCES.length;
-  return WORK_DESK_TYPING_SOURCES[index];
-}
+import { WORK_DESK_SPRITE_SOURCE, WORK_WALK_SPRITE_SOURCE } from "../data/work-desk-assets";
+import { getWorkDeskPose } from "../lib/work-desk-progress";
 
 export function WorkDeskScene() {
-  const emptyImageRef = useRef<HTMLImageElement>(null);
-  const poseImageRef = useRef<HTMLImageElement>(null);
-  const lastPoseSource = useRef("");
+  const spriteRef = useRef<HTMLDivElement>(null);
+  const walkViewportRef = useRef<HTMLDivElement>(null);
+  const walkerRef = useRef<HTMLDivElement>(null);
   const [isReady, setIsReady] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isPinned, setIsPinned] = useState(false);
   const [isReleased, setIsReleased] = useState(false);
-  const [poseSource, setPoseSource] = useState(WORK_DESK_ENTRANCE_SOURCES[0]);
 
   useEffect(() => {
     const section = document.getElementById("work");
@@ -65,6 +41,43 @@ export function WorkDeskScene() {
     let cancelled = false;
     let context: { revert: () => void } | undefined;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let currentProgress = 0;
+    let layoutFrame = 0;
+    const updateFrame = () => {
+      const sprite = spriteRef.current;
+      const walkViewport = walkViewportRef.current;
+      const walker = walkerRef.current;
+      if (!sprite || !walkViewport || !walker) return;
+
+      const pose = motionPreference.matches ? { deskFrame: 11, walk: null } : getWorkDeskPose(currentProgress);
+      const frame = pose.deskFrame;
+      sprite.style.backgroundPosition = `${(frame % 5) * 25}% ${Math.floor(frame / 5) * 20}%`;
+      sprite.dataset.frame = String(frame + 1);
+      walkViewport.hidden = !pose.walk;
+      if (!pose.walk) return;
+
+      const bounds = sprite.getBoundingClientRect();
+      const viewportWidth = document.documentElement.clientWidth;
+      const walkHeight = bounds.width * 0.7;
+      const walkWidth = walkHeight * (512 / 768);
+      const offscreenCenter = viewportWidth + walkWidth / 2;
+      const entering = pose.walk.direction === "enter";
+      const deskCenter = bounds.left + bounds.width * (entering ? 0.7 : 0.6);
+      const center = entering
+        ? offscreenCenter + (deskCenter - offscreenCenter) * pose.walk.progress
+        : deskCenter + (offscreenCenter - deskCenter) * pose.walk.progress;
+
+      // Clip at the viewport edge, not at the desk sprite's cell boundary.
+      walkViewport.style.left = `${-bounds.left}px`;
+      walkViewport.style.width = `${viewportWidth}px`;
+      walkViewport.style.height = `${walkHeight}px`;
+      walkViewport.style.bottom = `${-walkHeight * (41 / 768)}px`;
+      walker.style.width = `${walkWidth}px`;
+      walker.style.transform = `translateX(${center - walkWidth / 2}px) scaleX(${entering ? -1 : 1})`;
+      walker.style.backgroundPosition = `${(pose.walk.frame % 4) * (100 / 3)}% ${Math.floor(pose.walk.frame / 4) * 100}%`;
+      walker.dataset.frame = String(pose.walk.frame + 1);
+      walker.dataset.direction = pose.walk.direction;
+    };
     const updateFixedRight = () => {
       const sectionStyle = window.getComputedStyle(section);
       const contentRight = section.getBoundingClientRect().right - Number.parseFloat(sectionStyle.paddingRight);
@@ -72,11 +85,14 @@ export function WorkDeskScene() {
       scene.style.setProperty("--work-desk-fixed-right", `${fixedRight}px`);
     };
 
-    [WORK_DESK_EMPTY_SOURCE, ...WORK_DESK_ENTRANCE_SOURCES, ...WORK_DESK_TYPING_SOURCES].forEach((source) => {
+    const images = [WORK_DESK_SPRITE_SOURCE, WORK_WALK_SPRITE_SOURCE].map((source) => {
       const image = new window.Image();
-      image.onerror = () => console.error(`Could not preload work desk image: ${source}`);
+      image.onerror = () => console.error(`Could not load work animation sprite: ${source}`);
       image.src = source;
+      return image;
     });
+    motionPreference.addEventListener("change", updateFrame);
+    updateFrame();
 
     const setup = async () => {
       const { gsap } = await import("gsap");
@@ -87,14 +103,19 @@ export function WorkDeskScene() {
       context = gsap.context(() => {
         ScrollTrigger.create({
           trigger: section,
+          refreshPriority: -1,
           start: "top bottom",
           end: "bottom top",
           onToggle: (self) => {
             setIsVisible(self.isActive);
           },
+          onRefresh: (self) => {
+            setIsVisible(self.isActive);
+          },
         });
         ScrollTrigger.create({
           trigger: projectGrid,
+          refreshPriority: -1,
           start: "top bottom",
           endTrigger: nextSection,
           end: "top bottom",
@@ -102,39 +123,23 @@ export function WorkDeskScene() {
             setIsPinned(self.isActive);
             setIsReleased(!self.isActive && self.progress === 1);
             if (self.isActive) updateFixedRight();
-            if (self.isActive && motionPreference.matches) {
-              setPoseSource(WORK_DESK_TYPING_SOURCES[WORK_DESK_TYPING_SOURCES.length - 1]);
-              if (emptyImageRef.current) emptyImageRef.current.style.opacity = "0";
-              if (poseImageRef.current) poseImageRef.current.style.opacity = "1";
-            }
+            currentProgress = self.progress;
+            updateFrame();
+            cancelAnimationFrame(layoutFrame);
+            layoutFrame = requestAnimationFrame(updateFrame);
           },
           onRefresh: (self) => {
             setIsPinned(self.isActive);
             setIsReleased(!self.isActive && self.progress === 1);
             if (self.isActive) updateFixedRight();
+            currentProgress = self.progress;
+            updateFrame();
+            cancelAnimationFrame(layoutFrame);
+            layoutFrame = requestAnimationFrame(updateFrame);
           },
           onUpdate: (self) => {
-            if (motionPreference.matches) {
-              if (emptyImageRef.current) emptyImageRef.current.style.opacity = "0";
-              if (poseImageRef.current) poseImageRef.current.style.opacity = "1";
-              return;
-            }
-
-            const progress = self.progress;
-            const fadeProgress = Math.min(
-              1,
-              Math.max(0, (progress - EMPTY_HOLD_END) / (EMPTY_FADE_END - EMPTY_HOLD_END)),
-            );
-            const emptyOpacity = 1 - fadeProgress;
-            const poseOpacity = fadeProgress;
-            if (emptyImageRef.current) emptyImageRef.current.style.opacity = String(emptyOpacity);
-            if (poseImageRef.current) poseImageRef.current.style.opacity = String(poseOpacity);
-
-            const nextPose = getPoseAtProgress(progress);
-            if (lastPoseSource.current !== nextPose) {
-              lastPoseSource.current = nextPose;
-              setPoseSource(nextPose);
-            }
+            currentProgress = self.progress;
+            updateFrame();
           },
         });
       });
@@ -144,6 +149,9 @@ export function WorkDeskScene() {
     void setup();
     return () => {
       cancelled = true;
+      cancelAnimationFrame(layoutFrame);
+      motionPreference.removeEventListener("change", updateFrame);
+      images.forEach((image) => { image.onerror = null; });
       context?.revert();
       scene.style.removeProperty("--work-desk-fixed-right");
     };
@@ -156,24 +164,18 @@ export function WorkDeskScene() {
       className={`work-desk-scene${isVisible ? " is-visible" : ""}${isPinned ? " is-pinned" : ""}${isReleased ? " is-released" : ""}`}
       aria-hidden="true"
     >
-      <Image
-        className="work-desk-empty"
-        src={WORK_DESK_EMPTY_SOURCE}
-        alt=""
-        width={1673}
-        height={940}
-        unoptimized
-        ref={emptyImageRef}
+      <div
+        className="work-desk-sprite"
+        ref={spriteRef}
+        style={{ backgroundImage: `url("${WORK_DESK_SPRITE_SOURCE}")` }}
       />
-      <Image
-        className="work-desk-pose"
-        src={poseSource}
-        alt=""
-        width={3000}
-        height={1873}
-        unoptimized
-        ref={poseImageRef}
-      />
+      <div className="work-desk-walk-viewport" ref={walkViewportRef} hidden>
+        <div
+          className="work-desk-walker"
+          ref={walkerRef}
+          style={{ backgroundImage: `url("${WORK_WALK_SPRITE_SOURCE}")` }}
+        />
+      </div>
     </div>
   );
 }

@@ -270,26 +270,33 @@
   margin-right: 0;
 }
 
-.work-desk-empty,
-.work-desk-pose {
+.work-desk-sprite {
   position: absolute;
   right: 0;
   bottom: 0;
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 8 / 5;
+  background-size: 500% 600%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
 }
 
 .work-desk-spacer {
   height: var(--work-desk-space);
 }
 
-.work-desk-empty {
-  opacity: 1;
+.work-desk-walk-viewport {
+  position: absolute;
+  overflow: hidden;
 }
 
-.work-desk-pose {
-  opacity: 0;
+.work-desk-walker {
+  height: 100%;
+  aspect-ratio: 2 / 3;
+  background-size: 400% 200%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
 }
 
 .work-section .project-grid {
