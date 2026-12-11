@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { advanceWalkPhaseByScroll, getWalkFrameIndex } from "@/features/avatar/lib/walk-progress";
-import { WALK_FRAME_SOURCES, WALK_IDLE_SOURCE } from "@/features/avatar/lib/walk-assets";
+import { WALK_FRAME_COUNT, WALK_IDLE_FRAME, WALK_SPRITE_SOURCE } from "@/features/avatar/lib/walk-assets";
 
 const CAREER = [
   {
@@ -90,11 +89,24 @@ const CAREER = [
 const WALK_CYCLES_PER_SCROLL = 6.25;
 const WALK_ENTRANCE_CYCLES_PER_SCROLL = WALK_CYCLES_PER_SCROLL;
 
+function CareerSprite({ frame, loaded, reversed = false }: { frame: number; loaded: boolean; reversed?: boolean }) {
+  return (
+    <div
+      className={`career-avatar-sprite${reversed ? " is-reversed" : ""}`}
+      data-frame={frame + 1}
+      style={{
+        backgroundImage: loaded ? `url("${WALK_SPRITE_SOURCE}")` : undefined,
+        backgroundPosition: `${(frame % 3) * 50}% ${Math.floor(frame / 3) * 50}%`,
+      }}
+    />
+  );
+}
+
 export function CareerJourney() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const walkerViewportRef = useRef<HTMLDivElement>(null);
   const walkerRef = useRef<HTMLDivElement>(null);
-  const loadedWalkFrames = useRef(new Set<number>());
   const scrollProgress = useRef(0);
   const entranceProgress = useRef(0);
   const exitProgress = useRef(0);
@@ -102,6 +114,7 @@ export function CareerJourney() {
   const [isScrolling, setIsScrolling] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [walkFrame, setWalkFrame] = useState(0);
+  const [isSpriteLoaded, setIsSpriteLoaded] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const [isScrollingBackward, setIsScrollingBackward] = useState(false);
@@ -117,7 +130,6 @@ export function CareerJourney() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion) return;
     const section = sectionRef.current;
     if (!section) return;
 
@@ -126,28 +138,14 @@ export function CareerJourney() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        const idleImage = new window.Image();
-        idleImage.onerror = () => {
-          if (!disposed) console.error(`Could not load avatar idle pose: ${WALK_IDLE_SOURCE}`);
+        const image = new window.Image();
+        image.onload = () => {
+          if (!disposed) setIsSpriteLoaded(true);
         };
-        idleImage.src = WALK_IDLE_SOURCE;
-        WALK_FRAME_SOURCES.forEach((source, index) => {
-          const image = new window.Image();
-          image.onload = () => {
-            if (disposed) return;
-            loadedWalkFrames.current.add(index);
-            const frame = isDesktop
-              ? getWalkFrameIndex(walkPhase.current / WALK_FRAME_SOURCES.length, WALK_FRAME_SOURCES.length)
-              : getWalkFrameIndex(scrollProgress.current, WALK_FRAME_SOURCES.length);
-            if (frame === index) {
-              setWalkFrame(index);
-            }
-          };
-          image.onerror = () => {
-            if (!disposed) console.error(`Could not load avatar walking frame: ${source}`);
-          };
-          image.src = source;
-        });
+        image.onerror = () => {
+          if (!disposed) console.error(`Could not load Career avatar sprite: ${WALK_SPRITE_SOURCE}`);
+        };
+        image.src = WALK_SPRITE_SOURCE;
       },
       { rootMargin: "150% 0px" },
     );
@@ -156,7 +154,7 @@ export function CareerJourney() {
       disposed = true;
       observer.disconnect();
     };
-  }, [isDesktop, reducedMotion]);
+  }, []);
 
   useEffect(() => {
     if (isDesktop) return;
@@ -173,8 +171,8 @@ export function CareerJourney() {
         const progress = index / (CAREER.length - 1);
         scrollProgress.current = progress;
         if (!reducedMotion) {
-          const frame = getWalkFrameIndex(progress, WALK_FRAME_SOURCES.length);
-          if (loadedWalkFrames.current.has(frame)) setWalkFrame(frame);
+          const frame = getWalkFrameIndex(progress, WALK_FRAME_COUNT);
+          setWalkFrame(frame);
         }
       },
       { rootMargin: "-40% 0px -45% 0px" },
@@ -204,16 +202,35 @@ export function CareerJourney() {
         const viewport = track.parentElement;
         if (!viewport) return;
         const walker = walkerRef.current;
-        if (walker) {
-          gsap.fromTo(walker, { x: () => -window.innerWidth }, {
+        const walkerViewport = walkerViewportRef.current;
+        const updateWalkerViewport = () => {
+          const stage = walkerViewport?.parentElement;
+          if (!stage) return;
+          walkerViewport.style.left = `${-stage.getBoundingClientRect().left}px`;
+          walkerViewport.style.width = `${document.documentElement.clientWidth}px`;
+        };
+        updateWalkerViewport();
+        const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+        const pinTrigger = ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top top",
+          end: () => "+=" + getDistance(),
+          pin: true,
+          invalidateOnRefresh: true,
+        });
+        if (walker && walkerViewport) {
+          gsap.set(walker, { xPercent: -50 });
+          gsap.fromTo(walker, { x: () => -(walkerViewport.clientWidth + walker.offsetWidth) / 2 }, {
             x: 0,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top bottom",
-              end: "top top",
+              start: () => pinTrigger.start - window.innerHeight,
+              end: () => pinTrigger.start,
               scrub: true,
               invalidateOnRefresh: true,
+              onRefreshInit: updateWalkerViewport,
+              onRefresh: updateWalkerViewport,
               onUpdate: (self) => {
                 markAsScrolling();
                 const progressDelta = self.progress - entranceProgress.current;
@@ -223,30 +240,28 @@ export function CareerJourney() {
                   walkPhase.current = advanceWalkPhaseByScroll(
                     walkPhase.current,
                     progressDelta,
-                    WALK_FRAME_SOURCES.length,
+                    WALK_FRAME_COUNT,
                     WALK_ENTRANCE_CYCLES_PER_SCROLL,
                   );
                 }
                 entranceProgress.current = self.progress;
                 setIsScrollingBackward(self.direction < 0);
                 const frame = getWalkFrameIndex(
-                  walkPhase.current / WALK_FRAME_SOURCES.length,
-                  WALK_FRAME_SOURCES.length,
+                  walkPhase.current / WALK_FRAME_COUNT,
+                  WALK_FRAME_COUNT,
                 );
-                if (loadedWalkFrames.current.has(frame)) setWalkFrame(frame);
+                setWalkFrame(frame);
               },
             },
           });
         }
-        const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-        const horizontalTween = gsap.to(track, {
+        gsap.to(track, {
           x: () => -getDistance(),
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top top",
-            end: () => "+=" + getDistance(),
-            pin: true,
+            start: () => pinTrigger.start,
+            end: () => pinTrigger.end,
             scrub: 0.15,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
@@ -258,7 +273,7 @@ export function CareerJourney() {
                 walkPhase.current = advanceWalkPhaseByScroll(
                   walkPhase.current,
                   progressDelta,
-                  WALK_FRAME_SOURCES.length,
+                  WALK_FRAME_COUNT,
                   WALK_CYCLES_PER_SCROLL,
                 );
               }
@@ -266,15 +281,14 @@ export function CareerJourney() {
               setIsScrollingBackward(self.direction < 0);
               const index = Math.min(CAREER.length - 1, Math.floor(self.progress * CAREER.length));
               setActiveIndex(index);
-              const frame = getWalkFrameIndex(walkPhase.current / WALK_FRAME_SOURCES.length, WALK_FRAME_SOURCES.length);
-              if (loadedWalkFrames.current.has(frame)) setWalkFrame(frame);
+              const frame = getWalkFrameIndex(walkPhase.current / WALK_FRAME_COUNT, WALK_FRAME_COUNT);
+              setWalkFrame(frame);
             },
           },
         });
-        const pinTrigger = horizontalTween.scrollTrigger;
-        if (walker && pinTrigger) {
+        if (walker && walkerViewport) {
           gsap.fromTo(walker, { x: 0 }, {
-            x: () => window.innerWidth,
+            x: () => (walkerViewport.clientWidth + walker.offsetWidth) / 2,
             ease: "none",
             immediateRender: false,
             scrollTrigger: {
@@ -292,17 +306,17 @@ export function CareerJourney() {
                   walkPhase.current = advanceWalkPhaseByScroll(
                     walkPhase.current,
                     progressDelta,
-                    WALK_FRAME_SOURCES.length,
+                    WALK_FRAME_COUNT,
                     WALK_CYCLES_PER_SCROLL,
                   );
                 }
                 exitProgress.current = self.progress;
                 setIsScrollingBackward(self.direction < 0);
                 const frame = getWalkFrameIndex(
-                  walkPhase.current / WALK_FRAME_SOURCES.length,
-                  WALK_FRAME_SOURCES.length,
+                  walkPhase.current / WALK_FRAME_COUNT,
+                  WALK_FRAME_COUNT,
                 );
-                if (loadedWalkFrames.current.has(frame)) setWalkFrame(frame);
+                setWalkFrame(frame);
               },
             },
           });
@@ -328,33 +342,34 @@ export function CareerJourney() {
         <p className="career-journey-intro">From building interfaces to shaping the platforms and systems behind them. Every step added a new layer to how I think about engineering.</p>
       </div>
 
-      <div className="career-journey-viewport">
-        <div className="career-journey-track" ref={trackRef}>
-          <div className="career-track-line" aria-hidden="true" />
-          {CAREER.map((item, index) => (
-            <article className={`career-stop ${activeIndex === index ? "is-active" : ""}`} key={item.company} aria-current={activeIndex === index ? "step" : undefined}>
-              <div className="career-stop-top">
-                <span className="career-stop-number">{item.number}</span>
-                <span className="career-period">{item.period}</span>
-              </div>
-              <h4>{item.company}</h4>
-              <p className="career-role">{item.role}</p>
-              <p className="career-summary">{item.intro}</p>
-              <ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-            </article>
-          ))}
+      <div className="career-journey-stage">
+        <div className="career-journey-viewport">
+          <div className="career-journey-track" ref={trackRef}>
+            <div className="career-track-line" aria-hidden="true" />
+            {CAREER.map((item, index) => (
+              <article className={`career-stop ${activeIndex === index ? "is-active" : ""}`} key={item.company} aria-current={activeIndex === index ? "step" : undefined}>
+                <div className="career-stop-top">
+                  <span className="career-stop-number">{item.number}</span>
+                  <span className="career-period">{item.period}</span>
+                </div>
+                <h4>{item.company}</h4>
+                <p className="career-role">{item.role}</p>
+                <p className="career-summary">{item.intro}</p>
+                <ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+              </article>
+            ))}
+          </div>
         </div>
         {isDesktop && !reducedMotion && (
-          <div className="career-avatar-walker" ref={walkerRef} aria-hidden="true">
-            <Image
-              className={`career-avatar-sprite${isScrollingBackward ? " is-reversed" : ""}`}
-              src={isScrolling ? WALK_FRAME_SOURCES[walkFrame] : WALK_IDLE_SOURCE}
-              alt=""
-              width={261}
-              height={480}
-              unoptimized
-            />
-            <span className="career-avatar-label">{active.company}</span>
+          <div className="career-avatar-viewport" ref={walkerViewportRef} aria-hidden="true">
+            <div className="career-avatar-walker" ref={walkerRef}>
+              <CareerSprite
+                frame={isScrolling ? walkFrame : WALK_IDLE_FRAME}
+                loaded={isSpriteLoaded}
+                reversed={isScrollingBackward}
+              />
+              <span className="career-avatar-label">{active.company}</span>
+            </div>
           </div>
         )}
       </div>
@@ -369,14 +384,7 @@ export function CareerJourney() {
 
       <div className="career-mobile-list">
         <div className="career-mobile-walker" aria-hidden="true">
-          <Image
-            className="career-avatar-sprite"
-            src={WALK_FRAME_SOURCES[reducedMotion ? 4 : walkFrame]}
-            alt=""
-            width={261}
-            height={480}
-            unoptimized
-          />
+          <CareerSprite frame={reducedMotion ? 4 : walkFrame} loaded={isSpriteLoaded} />
           <span className="career-avatar-label">{active.company}</span>
         </div>
         {CAREER.map((item, index) => (
