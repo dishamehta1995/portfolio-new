@@ -811,6 +811,8 @@
 
   .ai-bottom {
     flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .writing-row {
@@ -823,12 +825,14 @@
   }
 
   .contact-bottom {
-    align-items: flex-start;
+    align-items: center;
     flex-direction: column;
+    text-align: center;
   }
 
   .contact-bottom > div {
     flex-wrap: wrap;
+    justify-content: center;
   }
 }
 
